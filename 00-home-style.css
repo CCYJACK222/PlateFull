@@ -53,7 +53,7 @@ body {
 
 /*------------header styles------------*/
 header {
-    background-image: url("imageFile/foodTable.jpg");
+    background-image: url("imageFolder/foodTable.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
