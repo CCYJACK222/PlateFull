@@ -40,6 +40,14 @@ body {
     text-decoration: none;
     padding: 0 10px;
 }
+.navbar .nav-button {
+    border: 0;
+    background: transparent;
+    color: #292522;
+    font: inherit;
+    cursor: pointer;
+    padding: 0 10px;
+}
 .navbar .btn-login {
     display: flex;
     align-items: center;
@@ -49,6 +57,122 @@ body {
     border-radius: 12px;
     background-color: #292522;
     color: #FAF7F2;
+}
+
+/*------------authentication styles------------*/
+.auth-dialog {
+    width: min(420px, calc(100% - 32px));
+    padding: 28px;
+    border: 0;
+    border-radius: 18px;
+    background: #FAF7F2;
+    color: #292522;
+    box-shadow: 0 24px 80px rgba(41, 37, 34, 0.28);
+}
+.auth-dialog::backdrop {
+    background: rgba(41, 37, 34, 0.58);
+    backdrop-filter: blur(4px);
+}
+.auth-dialog-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+.auth-eyebrow {
+    margin: 0 0 4px;
+    color: #A6291F;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.auth-dialog h2 {
+    margin: 0;
+    font-size: 30px;
+}
+.auth-close {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #EDE0CE;
+    color: #292522;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 24px 0 20px;
+    padding: 4px;
+    border-radius: 12px;
+    background: #EDE0CE;
+}
+.auth-tabs button {
+    height: 42px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #292522;
+    font: 700 15px 'Manrope', sans-serif;
+    cursor: pointer;
+}
+.auth-tabs button[aria-selected="true"] {
+    background: #FAF7F2;
+    box-shadow: 0 2px 8px rgba(41, 37, 34, 0.08);
+}
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+.form-field label {
+    font-size: 14px;
+    font-weight: 700;
+}
+.form-field input {
+    width: 100%;
+    height: 48px;
+    border: 1px solid #CFC6BA;
+    border-radius: 10px;
+    background: #FFFEFB;
+    padding: 0 13px;
+    color: #292522;
+    font: 400 16px 'Manrope', sans-serif;
+}
+.form-field input:focus {
+    border-color: #A6291F;
+    outline: 3px solid rgba(166, 41, 31, 0.12);
+}
+.password-help {
+    margin: 0;
+    color: #7A7470;
+    font-size: 12px;
+}
+.auth-error {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #F7DDD8;
+    color: #7E2119;
+    font-size: 14px;
+}
+.auth-submit {
+    width: 100%;
+    height: 48px;
+    border: 0;
+    border-radius: 10px;
+    background: #292522;
+    color: #FAF7F2;
+    font: 700 16px 'Manrope', sans-serif;
+    cursor: pointer;
+}
+.auth-submit:disabled {
+    cursor: wait;
+    opacity: 0.65;
 }
 
 /*------------header styles------------*/

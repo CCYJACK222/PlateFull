@@ -18,11 +18,48 @@
             <img src="imageFolder/platefull-logo.png" alt="PlateFull logo" width="48" height="49">
             <h2>PlateFull</h2>
         </div>
+    <!-- Turning Login button into a function-->
         <div class="rightAlign">
-            <a href="">Sign Up</a>
-            <a href="" class="btn-login">Login</a>
+            <button type="button" class="nav-button" data-auth-mode="signup">Sign Up</button>
+            <button type="button" class="nav-button btn-login" data-auth-mode="login">Login</button>
         </div>
     </nav>
+
+    <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+        <div class="auth-dialog-header">
+            <div>
+                <p class="auth-eyebrow">PlateFull</p>
+                <h2 id="auth-title">Welcome back</h2>
+            </div>
+            <button type="button" class="auth-close" id="auth-close" aria-label="Close login">&times;</button>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+            <button type="button" id="login-tab" role="tab" aria-selected="true" data-auth-tab="login">Login</button>
+            <button type="button" id="signup-tab" role="tab" aria-selected="false" data-auth-tab="signup">Sign up</button>
+        </div>
+
+        <form id="auth-form" novalidate>
+            <div class="form-field signup-only" hidden>
+                <label for="auth-name">Name</label>
+                <input id="auth-name" name="name" type="text" autocomplete="name" minlength="2">
+            </div>
+
+            <div class="form-field">
+                <label for="auth-email">Email</label>
+                <input id="auth-email" name="email" type="email" autocomplete="email" required>
+            </div>
+
+            <div class="form-field">
+                <label for="auth-password">Password</label>
+                <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+                <p class="password-help signup-only" hidden>Use at least 8 characters.</p>
+            </div>
+
+            <p class="auth-error" id="auth-error" role="alert" hidden></p>
+            <button type="submit" class="auth-submit" id="auth-submit">Login</button>
+        </form>
+    </dialog>
 
     <header>
         <h1>Pull Up A Chair</h1>
@@ -265,5 +302,7 @@
             <p>&copy; 2026 PlateFull. All rights reserved.</p>
         </div>
     </footer>
+
+    <script src="00-home-auth.js"></script>
 </body>
 </html>
