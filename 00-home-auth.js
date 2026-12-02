@@ -7,9 +7,17 @@ const authClose = document.getElementById("auth-close");
 const nameField = document.getElementById("auth-name");
 const emailField = document.getElementById("auth-email");
 const passwordField = document.getElementById("auth-password");
+const roleField = document.getElementById("auth-role");
 const tabs = [...document.querySelectorAll("[data-auth-tab]")];
-const navButtons = [...document.querySelectorAll("[data-auth-mode]")];
 const rightAlign = document.querySelector(".navbar .rightAlign");
+const dashboard = document.getElementById("owner-dashboard");
+const dashboardClose = document.getElementById("dashboard-close");
+const dashboardLogout = document.getElementById("dashboard-logout");
+const dashboardIntro = document.getElementById("dashboard-intro");
+const restaurantList = document.getElementById("restaurant-list");
+const startRestaurantButton = document.getElementById("start-restaurant");
+const restaurantForm = document.getElementById("restaurant-form");
+const restaurantError = document.getElementById("restaurant-error");
 
 let authMode = "login";
 
@@ -23,6 +31,10 @@ function getAccounts() {
 
 function saveAccounts(accounts) {
     localStorage.setItem("platefull_accounts", JSON.stringify(accounts));
+}
+
+function getRestaurants() {
+    return JSON.parse(localStorage.getItem("platefull_restaurants") || "[]");
 }
 
 async function hashPassword(password) {
@@ -57,11 +69,11 @@ function setAuthMode(mode) {
     passwordField.autocomplete = isSignup ? "new-password" : "current-password";
     authTitle.textContent = isSignup ? "Create an account" : "Welcome back";
     authSubmit.textContent = isSignup ? "Create account" : "Login";
+    roleField.value = "customer";
     clearError();
 }
 
 function openAuth(mode = "login") {
-    setAuthMode(mode);
     authForm.reset();
     setAuthMode(mode);
     authDialog.showModal();
@@ -71,6 +83,9 @@ function openAuth(mode = "login") {
 }
 
 function logout() {
+    if (dashboard.open) {
+        dashboard.close();
+    }
     localStorage.removeItem("platefull_session");
     renderSession();
 }
@@ -81,8 +96,7 @@ function renderSession() {
         rightAlign.innerHTML =
             '<button type="button" class="nav-button" data-auth-mode="signup">Sign Up</button>' +
             '<button type="button" class="nav-button btn-login" data-auth-mode="login">Login</button>';
-        navButtons.splice(0, navButtons.length, ...document.querySelectorAll("[data-auth-mode]"));
-        navButtons.forEach(button => {
+        rightAlign.querySelectorAll("[data-auth-mode]").forEach(button => {
             button.addEventListener("click", () => openAuth(button.dataset.authMode));
         });
         return;
@@ -97,11 +111,16 @@ function renderSession() {
         return;
     }
 
-    rightAlign.innerHTML =
-        '<button type="button" class="nav-button" id="account-name" aria-label="Log out ' + escapeHtml(account.name) + '">' +
-        escapeHtml(account.name) + '</button>' +
+    const accountControl = account.role === "owner"
+        ? '<button type="button" class="nav-button" id="account-name" aria-label="Open restaurant dashboard for ' + escapeHtml(account.name) + '">' + escapeHtml(account.name) + '</button>'
+        : '<span class="nav-greeting">Hi, ' + escapeHtml(account.name) + '</span>';
+    rightAlign.innerHTML = accountControl +
         '<button type="button" class="nav-button btn-login" id="logout-button">Logout</button>';
     document.getElementById("logout-button").addEventListener("click", logout);
+    const accountButton = document.getElementById("account-name");
+    if (accountButton) {
+        accountButton.addEventListener("click", () => openDashboard(account));
+    }
 }
 
 function escapeHtml(value) {
@@ -110,10 +129,53 @@ function escapeHtml(value) {
     return element.innerHTML;
 }
 
+function openDashboard(account) {
+    dashboardIntro.textContent = "Manage restaurants linked to " + account.email + ".";
+    restaurantForm.reset();
+    restaurantForm.hidden = true;
+    restaurantError.hidden = true;
+    renderRestaurants(account);
+    dashboard.showModal();
+}
+
+function renderRestaurants(account) {
+    const restaurants = getRestaurants().filter(restaurant => restaurant.ownerEmail === account.email);
+    restaurantList.replaceChildren();
+
+    if (restaurants.length === 0) {
+        const emptyState = document.createElement("div");
+        emptyState.className = "restaurant-empty";
+        const title = document.createElement("h3");
+        title.textContent = "No restaurant yet";
+        const text = document.createElement("p");
+        text.textContent = "Add your restaurant to start setting up your PlateFull presence.";
+        emptyState.append(title, text);
+        restaurantList.append(emptyState);
+    } else {
+        restaurants.forEach(restaurant => {
+            const card = document.createElement("article");
+            card.className = "restaurant-card";
+            const title = document.createElement("h3");
+            title.textContent = restaurant.name;
+            const address = document.createElement("p");
+            address.textContent = restaurant.address;
+            card.append(title, address);
+            if (restaurant.description) {
+                const description = document.createElement("p");
+                description.textContent = restaurant.description;
+                card.append(description);
+            }
+            restaurantList.append(card);
+        });
+    }
+
+    startRestaurantButton.hidden = !account || account.role !== "owner";
+}
+
 tabs.forEach(tab => {
     tab.addEventListener("click", () => setAuthMode(tab.dataset.authTab));
 });
-navButtons.forEach(button => {
+document.querySelectorAll("[data-auth-mode]").forEach(button => {
     button.addEventListener("click", () => openAuth(button.dataset.authMode));
 });
 authClose.addEventListener("click", () => authDialog.close());
@@ -123,14 +185,61 @@ authDialog.addEventListener("click", event => {
     }
 });
 
+dashboardClose.addEventListener("click", () => dashboard.close());
+dashboardLogout.addEventListener("click", logout);
+dashboard.addEventListener("click", event => {
+    if (event.target === dashboard) {
+        dashboard.close();
+    }
+});
+startRestaurantButton.addEventListener("click", () => {
+    restaurantForm.hidden = false;
+    startRestaurantButton.hidden = true;
+    document.getElementById("restaurant-name").focus();
+});
+
+restaurantForm.addEventListener("submit", event => {
+    event.preventDefault();
+    restaurantError.hidden = true;
+
+    const account = JSON.parse(localStorage.getItem("platefull_session") || "null");
+    if (!account || account.role !== "owner") {
+        restaurantError.textContent = "Log in with a restaurant owner account to add a restaurant.";
+        restaurantError.hidden = false;
+        return;
+    }
+
+    const name = document.getElementById("restaurant-name").value.trim();
+    const address = document.getElementById("restaurant-address").value.trim();
+    const description = document.getElementById("restaurant-description").value.trim();
+    if (name.length < 2 || !address) {
+        restaurantError.textContent = "Enter a restaurant name and address.";
+        restaurantError.hidden = false;
+        return;
+    }
+
+    const restaurants = getRestaurants();
+    restaurants.push({
+        id: crypto.randomUUID(),
+        ownerEmail: account.email,
+        name,
+        address,
+        description
+    });
+    localStorage.setItem("platefull_restaurants", JSON.stringify(restaurants));
+    restaurantForm.reset();
+    restaurantForm.hidden = true;
+    renderRestaurants(account);
+});
+
 authForm.addEventListener("submit", async event => {
-    event.preventEventDefault?.();
     event.preventDefault();
     clearError();
 
     const name = nameField.value.trim();
     const email = emailField.value.trim().toLowerCase();
     const password = passwordField.value;
+    const role = roleField.value;
 
     if (!email || !emailField.checkValidity()) {
         showError("Enter a valid email address.");
@@ -160,23 +269,31 @@ authForm.addEventListener("submit", async event => {
                 return;
             }
 
-            const account = { name, email, passwordHash };
+            const account = { name, email, passwordHash, role };
             saveAccounts([...accounts, account]);
-            localStorage.setItem("platefull_session", JSON.stringify({ name, email }));
+            const session = { name, email, role };
+            localStorage.setItem("platefull_session", JSON.stringify(session));
             authDialog.close();
             renderSession();
+            if (role === "owner") {
+                openDashboard(session);
+            }
             return;
         }
 
         const account = accounts.find(item => item.email === email);
-        if (!account || account.passwordHash !== passwordHash) {
-            showError("Email or password is incorrect.");
+        if (!account || (account.role || "customer") !== role || account.passwordHash !== passwordHash) {
+            showError("Email or password is incorrect for that account type.");
             return;
         }
 
-        localStorage.setItem("platefull_session", JSON.stringify({ name: account.name, email: account.email }));
+        const session = { name: account.name, email: account.email, role: account.role || "customer" };
+        localStorage.setItem("platefull_session", JSON.stringify(session));
         authDialog.close();
         renderSession();
+        if (session.role === "owner") {
+            openDashboard(session);
+        }
     } catch {
         showError("Authentication could not be completed. Please try again.");
     } finally {
@@ -184,4 +301,12 @@ authForm.addEventListener("submit", async event => {
     }
 });
 
-renderSession();
+try {
+    renderSession();
+    const session = JSON.parse(localStorage.getItem("platefull_session") || "null");
+    if (session && session.role === "owner") {
+        openDashboard(session);
+    }
+} catch {
+    localStorage.removeItem("platefull_session");
+}

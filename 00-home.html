@@ -46,6 +46,14 @@
             </div>
 
             <div class="form-field">
+                <label for="auth-role">Account type</label>
+                <select id="auth-role" name="role">
+                    <option value="customer">Customer</option>
+                    <option value="owner">Restaurant owner</option>
+                </select>
+            </div>
+
+            <div class="form-field">
                 <label for="auth-email">Email</label>
                 <input id="auth-email" name="email" type="email" autocomplete="email" required>
             </div>
@@ -58,6 +66,39 @@
 
             <p class="auth-error" id="auth-error" role="alert" hidden></p>
             <button type="submit" class="auth-submit" id="auth-submit">Login</button>
+        </form>
+    </dialog>
+
+    <dialog class="dashboard-dialog" id="owner-dashboard" aria-labelledby="dashboard-title">
+        <div class="auth-dialog-header">
+            <div>
+                <p class="auth-eyebrow">Restaurant owner</p>
+                <h2 id="dashboard-title">Your dashboard</h2>
+            </div>
+            <div class="dashboard-actions">
+                <button type="button" class="nav-button dashboard-logout" id="dashboard-logout">Logout</button>
+                <button type="button" class="auth-close" id="dashboard-close" aria-label="Close dashboard">&times;</button>
+            </div>
+        </div>
+        <p class="dashboard-intro" id="dashboard-intro"></p>
+        <section id="restaurant-list" class="restaurant-list" aria-live="polite"></section>
+        <button type="button" class="auth-submit dashboard-start" id="start-restaurant">Start a restaurant</button>
+        <form id="restaurant-form" class="restaurant-form" hidden>
+            <h3>Add a restaurant</h3>
+            <div class="form-field">
+                <label for="restaurant-name">Restaurant name</label>
+                <input id="restaurant-name" name="restaurantName" type="text" minlength="2" required>
+            </div>
+            <div class="form-field">
+                <label for="restaurant-address">Address</label>
+                <input id="restaurant-address" name="address" type="text" required>
+            </div>
+            <div class="form-field">
+                <label for="restaurant-description">About your restaurant</label>
+                <textarea id="restaurant-description" name="description" rows="3" maxlength="300"></textarea>
+            </div>
+            <p class="auth-error" id="restaurant-error" role="alert" hidden></p>
+            <button type="submit" class="auth-submit">Save restaurant</button>
         </form>
     </dialog>
 

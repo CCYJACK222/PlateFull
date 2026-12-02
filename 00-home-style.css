@@ -48,6 +48,9 @@ body {
     cursor: pointer;
     padding: 0 10px;
 }
+.navbar .nav-greeting {
+    padding: 0 10px;
+}
 .navbar .btn-login {
     display: flex;
     align-items: center;
@@ -69,7 +72,22 @@ body {
     color: #292522;
     box-shadow: 0 24px 80px rgba(41, 37, 34, 0.28);
 }
+.dashboard-dialog {
+    width: min(620px, calc(100% - 32px));
+    max-height: min(760px, calc(100% - 32px));
+    padding: 28px;
+    border: 0;
+    border-radius: 18px;
+    background: #FAF7F2;
+    color: #292522;
+    box-shadow: 0 24px 80px rgba(41, 37, 34, 0.28);
+    overflow-y: auto;
+}
 .auth-dialog::backdrop {
+    background: rgba(41, 37, 34, 0.58);
+    backdrop-filter: blur(4px);
+}
+.dashboard-dialog::backdrop {
     background: rgba(41, 37, 34, 0.58);
     backdrop-filter: blur(4px);
 }
@@ -78,6 +96,14 @@ body {
     align-items: flex-start;
     justify-content: space-between;
     gap: 16px;
+}
+.dashboard-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.dashboard-logout {
+    min-height: 36px;
 }
 .auth-eyebrow {
     margin: 0 0 4px;
@@ -133,17 +159,27 @@ body {
     font-size: 14px;
     font-weight: 700;
 }
-.form-field input {
+.form-field input,
+.form-field select,
+.form-field textarea {
     width: 100%;
-    height: 48px;
     border: 1px solid #CFC6BA;
     border-radius: 10px;
     background: #FFFEFB;
-    padding: 0 13px;
+    padding: 12px 13px;
     color: #292522;
     font: 400 16px 'Manrope', sans-serif;
 }
-.form-field input:focus {
+.form-field input,
+.form-field select {
+    height: 48px;
+}
+.form-field textarea {
+    resize: vertical;
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
     border-color: #A6291F;
     outline: 3px solid rgba(166, 41, 31, 0.12);
 }
@@ -173,6 +209,45 @@ body {
 .auth-submit:disabled {
     cursor: wait;
     opacity: 0.65;
+}
+.dashboard-intro {
+    margin: 18px 0;
+    color: #6F6A64;
+}
+.restaurant-list {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0;
+}
+.restaurant-card,
+.restaurant-empty {
+    padding: 18px;
+    border: 1px solid #E5E0D8;
+    border-radius: 12px;
+    background: #FFFEFB;
+}
+.restaurant-card h3,
+.restaurant-empty h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+.restaurant-card p,
+.restaurant-empty p {
+    margin: 4px 0 0;
+    color: #6F6A64;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.restaurant-form {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #E5E0D8;
+}
+.restaurant-form h3 {
+    margin: 0 0 16px;
+}
+.dashboard-start {
+    max-width: 240px;
 }
 
 /*------------header styles------------*/
