@@ -301,6 +301,91 @@ body {
     color: #6F6A64;
     font-size: 13px;
 }
+.analytics-dashboard {
+    margin-bottom: 18px;
+    padding: 18px;
+    border: 1px solid #E5E0D8;
+    border-radius: 12px;
+    background: #FFFEFB;
+}
+.analytics-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+.analytics-heading h3 {
+    margin: 0;
+    font-size: 19px;
+}
+.analytics-eyebrow {
+    margin: 0 0 3px;
+    color: #A6291F;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.analytics-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.analytics-stat {
+    padding: 14px;
+    border-radius: 10px;
+    background: #F6F0E6;
+}
+.analytics-stat strong {
+    display: block;
+    font-size: 24px;
+}
+.analytics-stat span {
+    color: #6F6A64;
+    font-size: 12px;
+    font-weight: 700;
+}
+.trending-dishes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+}
+.trending-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: #F7DDD8;
+    color: #7E2119;
+    font-size: 12px;
+    font-weight: 700;
+}
+.analytics-table-wrap {
+    overflow-x: auto;
+}
+.analytics-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+.analytics-table th,
+.analytics-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #E5E0D8;
+    text-align: left;
+}
+.analytics-table th {
+    color: #6F6A64;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+.analytics-empty {
+    margin: 12px 0 0;
+    color: #6F6A64;
+    font-size: 13px;
+}
 .menus-list {
     display: grid;
     gap: 16px;
@@ -395,6 +480,13 @@ body {
     object-fit: cover;
 }
 @media (max-width: 560px) {
+    .analytics-summary {
+        grid-template-columns: 1fr;
+    }
+    .analytics-table th:nth-child(6),
+    .analytics-table td:nth-child(6) {
+        display: none;
+    }
     .management-heading {
         grid-template-columns: 1fr 1fr;
     }

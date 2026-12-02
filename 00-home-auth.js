@@ -64,6 +64,31 @@ function saveRestaurants(restaurants) {
     localStorage.setItem("platefull_restaurants", JSON.stringify(restaurants));
 }
 
+function getDishAnalytics() {
+    try {
+        const analytics = JSON.parse(localStorage.getItem("platefull_dish_analytics") || "{}");
+        return analytics && typeof analytics === "object" ? analytics : {};
+    } catch {
+        return {};
+    }
+}
+
+function getAnalyticsForDish(dish) {
+    const stored = getDishAnalytics()[dish.name] || {};
+    const views = Number(stored.views ?? dish.analytics?.views ?? 0);
+    const saves = Number(stored.saves ?? dish.analytics?.saves ?? 0);
+    const reviews = Number(stored.reviews ?? dish.analytics?.reviews ?? 0);
+    const recentViews = Number(stored.recentViews ?? dish.analytics?.recentViews ?? 0);
+    const previousViews = Number(stored.previousViews ?? dish.analytics?.previousViews ?? 0);
+    return {
+        views: Number.isFinite(views) ? views : 0,
+        saves: Number.isFinite(saves) ? saves : 0,
+        reviews: Number.isFinite(reviews) ? reviews : 0,
+        recentViews: Number.isFinite(recentViews) ? recentViews : 0,
+        previousViews: Number.isFinite(previousViews) ? previousViews : 0
+    };
+}
+
 async function hashPassword(password) {
     const bytes = new TextEncoder().encode(password);
     const digest = await crypto.subtle.digest("SHA-256", bytes);
@@ -249,6 +274,96 @@ function openRestaurant(restaurantId) {
     menuForm.hidden = true;
     dishForm.hidden = true;
     renderMenus(restaurant);
+    renderDishAnalytics(restaurant);
+}
+
+function renderDishAnalytics(restaurant) {
+    const summary = document.getElementById("analytics-summary");
+    const trending = document.getElementById("trending-dishes");
+    const tableBody = document.getElementById("analytics-table-body");
+    summary.replaceChildren();
+    trending.replaceChildren();
+    tableBody.replaceChildren();
+
+    const dishes = (Array.isArray(restaurant.menus) ? restaurant.menus : [])
+        .flatMap(menu => Array.isArray(menu.dishes) ? menu.dishes : [])
+        .map(dish => ({
+            name: dish.name,
+            ...getAnalyticsForDish(dish)
+        }))
+        .sort((a, b) => b.views - a.views);
+
+    if (dishes.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "analytics-empty";
+        empty.textContent = "Add dishes to see views, saves, and reviews.";
+        summary.append(empty);
+        return;
+    }
+
+    const totals = dishes.reduce((result, dish) => {
+        result.views += dish.views;
+        result.saves += dish.saves;
+        result.reviews += dish.reviews;
+        return result;
+    }, { views: 0, saves: 0, reviews: 0 });
+
+    [
+        ["views", "Total dish views"],
+        ["saves", "Dish saves"],
+        ["reviews", "Reviews"]
+    ].forEach(([key, label]) => {
+        const stat = document.createElement("div");
+        stat.className = "analytics-stat";
+        const value = document.createElement("strong");
+        value.textContent = totals[key].toLocaleString();
+        const text = document.createElement("span");
+        text.textContent = label;
+        stat.append(value, text);
+        summary.append(stat);
+    });
+
+    const rankedEngagement = dishes
+        .map(dish => ({ ...dish, engagement: dish.views + dish.saves + dish.reviews }))
+        .sort((a, b) => b.engagement - a.engagement);
+    const averageEngagement = rankedEngagement.reduce((sum, dish) => sum + dish.engagement, 0)
+        / rankedEngagement.length;
+    const trendingDishes = rankedEngagement.filter(dish =>
+        dish.recentViews > dish.previousViews ||
+        (dish.engagement > 0 && dish.engagement >= averageEngagement)
+    );
+
+    if (trendingDishes.length === 0) {
+        const label = document.createElement("p");
+        label.className = "analytics-empty";
+        label.textContent = "No trending dishes yet.";
+        trending.append(label);
+    } else {
+        trendingDishes.slice(0, 3).forEach(dish => {
+            const badge = document.createElement("span");
+            badge.className = "trending-badge";
+            badge.textContent = "Trending · " + dish.name;
+            trending.append(badge);
+        });
+    }
+
+    dishes.forEach((dish, index) => {
+        const row = document.createElement("tr");
+        const engagement = dish.views + dish.saves + dish.reviews;
+        [
+            String(index + 1),
+            dish.name,
+            dish.views.toLocaleString(),
+            dish.saves.toLocaleString(),
+            dish.reviews.toLocaleString(),
+            engagement.toLocaleString()
+        ].forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.append(cell);
+        });
+        tableBody.append(row);
+    });
 }
 
 function showRestaurantProfile(restaurant = null) {
@@ -347,6 +462,13 @@ function createDishCard(menuId, dish) {
         description.textContent = dish.description;
         details.append(description);
     }
+    const analytics = getAnalyticsForDish(dish);
+    const metrics = document.createElement("p");
+    metrics.textContent =
+        analytics.views + " views · " +
+        analytics.saves + " saves · " +
+        analytics.reviews + " reviews";
+    details.append(metrics);
     card.append(details);
 
     const actions = document.createElement("div");
@@ -454,6 +576,7 @@ function removeDish(menuId, dishId) {
     try {
         saveRestaurants(restaurants);
         renderMenus(restaurant);
+        renderDishAnalytics(restaurant);
     } catch {
         dashboardIntro.textContent = "Could not remove this dish. Browser storage may be unavailable.";
     }
@@ -664,7 +787,8 @@ dishForm.addEventListener("submit", async event => {
             description,
             price,
             category,
-            photoData
+            photoData,
+            analytics: existingDish?.analytics || getAnalyticsForDish({ name })
         };
         menu.dishes = Array.isArray(menu.dishes) ? menu.dishes : [];
         if (existingDish) {
@@ -682,6 +806,7 @@ dishForm.addEventListener("submit", async event => {
         dishPhotoPreview.hidden = true;
         dishPhotoPreview.removeAttribute("src");
         renderMenus(restaurant);
+        renderDishAnalytics(restaurant);
     } catch (error) {
         dishError.textContent = error instanceof Error
             ? error.message

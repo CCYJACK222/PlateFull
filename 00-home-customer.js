@@ -136,6 +136,30 @@ function saveCart(cart) {
   localStorage.setItem("platefull_cart", JSON.stringify(cart));
 }
 
+function getDishAnalytics() {
+  try {
+    const analytics = JSON.parse(
+      localStorage.getItem("platefull_dish_analytics") || "{}",
+    );
+    return analytics && typeof analytics === "object" ? analytics : {};
+  } catch {
+    return {};
+  }
+}
+
+function updateDishAnalytics(dishName, update) {
+  const analytics = getDishAnalytics();
+  const current = analytics[dishName] || {
+    views: 0,
+    saves: 0,
+    reviews: 0,
+    recentViews: 0,
+    previousViews: 0,
+  };
+  analytics[dishName] = { ...current, ...update(current) };
+  localStorage.setItem("platefull_dish_analytics", JSON.stringify(analytics));
+}
+
 function updateCustomizePrice() {
   if (!selectedDish) return;
 
@@ -200,6 +224,10 @@ document.getElementById("dish-grid").addEventListener("click", (event) => {
 
   selectedDish = dishes.find((dish) => dish.name === button.dataset.dishName);
   if (!selectedDish) return;
+  updateDishAnalytics(selectedDish.name, (current) => ({
+    views: current.views + 1,
+    recentViews: current.recentViews + 1,
+  }));
 
   customizeForm.reset();
   document.getElementById("customize-dish-name").textContent =
@@ -238,6 +266,9 @@ customizeForm.addEventListener("submit", (event) => {
   });
 
   saveCart(cart);
+  updateDishAnalytics(selectedDish.name, (current) => ({
+    saves: current.saves + 1,
+  }));
   renderCart();
   customizeDialog.close();
 });
