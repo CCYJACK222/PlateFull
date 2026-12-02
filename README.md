@@ -13,6 +13,9 @@ PlateFull is a team project for **CS312: Software Engineering**. It is a restaur
 - Place a demo order and follow its status through confirmed, preparing, prepared, out for delivery, and delivered.
 - Use separate customer and restaurant-owner account flows.
 - Add a restaurant through the owner dashboard.
+- After a demo order is delivered, rate and review each dish: 1–5 stars (required), a comment up to 500 characters, and up to 3 photos.
+- Verified reviews only: a dish can be reviewed only by the customer who received it, once per order.
+- See each dish's average rating and its reviews from the order page or the home page's "Popular Near You" cards.
 
 ## Technologies
 
@@ -25,7 +28,7 @@ PlateFull is a team project for **CS312: Software Engineering**. It is a restaur
 
 - Langston
 - Jenna
-- Mahdiya
+- Mahdiya (ratings and reviews: `reviews.js`, `reviews.css`)
 - Jack
 
 ## Run the project

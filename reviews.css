@@ -1,0 +1,410 @@
+/*------------ ratings & reviews styles (Mahdiya) ------------*/
+/* Uses the same colors as the rest of the site:
+   #292522 text · #faf7f2 background · #ede0ce tan · #a6291f red · #f5a623 stars */
+
+.review-dialog {
+  width: min(520px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 28px;
+  border: 0;
+  border-radius: 18px;
+  background: #faf7f2;
+  color: #292522;
+  box-shadow: 0 24px 80px rgba(41, 37, 34, 0.28);
+  overflow-y: auto;
+}
+.review-dialog-wide {
+  width: min(640px, calc(100% - 32px));
+}
+.review-dialog::backdrop {
+  background: rgba(41, 37, 34, 0.58);
+  backdrop-filter: blur(4px);
+}
+.review-dialog h2 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+.review-muted {
+  margin: 12px 0 0;
+  color: #6f6a64;
+  font-size: 15px;
+}
+.review-note {
+  margin: 16px 0 0;
+  color: #6f6a64;
+  font-size: 13px;
+  text-align: center;
+}
+.verified-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #ddebdd;
+  color: #245229;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.optional {
+  color: #6f6a64;
+  font-weight: 400;
+}
+.required-mark {
+  color: #a6291f;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --- prompt after delivery --- */
+.review-prompt-list {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.review-prompt-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #e5e0d8;
+  border-radius: 12px;
+  background: #fffefb;
+}
+.review-thumb {
+  flex: 0 0 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #ede0ce;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 20px;
+  color: #6f6a64;
+}
+.review-prompt-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.review-prompt-text span {
+  color: #6f6a64;
+  font-size: 13px;
+}
+.review-small-button {
+  width: auto;
+  height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.review-prompt-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* --- write a review --- */
+.review-dish-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 0;
+}
+.review-dish-line .review-muted {
+  margin: 0;
+}
+#write-review-form {
+  margin-top: 20px;
+}
+.star-picker {
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+.star-picker legend,
+.field-label {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.star-buttons {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+}
+.star-button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #d9cfc2;
+  font-size: 40px;
+  line-height: 1;
+  cursor: pointer;
+}
+.star-button.is-on {
+  color: #f5a623;
+}
+.star-button:focus-visible {
+  outline: 3px solid #a6291f;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.star-picker .review-muted {
+  margin-top: 4px;
+}
+.review-count {
+  text-align: right;
+}
+.review-photo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.review-photo-previews {
+  display: contents;
+}
+.review-photo {
+  position: relative;
+  width: 88px;
+  height: 88px;
+}
+.review-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.review-photo-remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #faf7f2;
+  border-radius: 50%;
+  background: #292522;
+  color: #faf7f2;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.review-add-photo {
+  width: 88px;
+  height: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1.5px dashed #b8ab9c;
+  border-radius: 10px;
+  background: #fffefb;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.review-add-photo span {
+  font-size: 22px;
+  line-height: 1;
+}
+.review-add-photo.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+#review-photos:focus-visible + .review-add-photo,
+.review-photo-row:focus-within .review-add-photo {
+  outline: 3px solid rgba(166, 41, 31, 0.3);
+}
+
+/* --- a dish's reviews --- */
+.review-summary .review-stars {
+  margin: 0;
+}
+.review-summary {
+  margin: 12px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 16px;
+  font-weight: 700;
+}
+.dish-reviews-list {
+  display: grid;
+  gap: 12px;
+}
+.review-card {
+  padding: 16px;
+  border: 1px solid #e5e0d8;
+  border-radius: 12px;
+  background: #fffefb;
+}
+.review-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.review-card-head div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.review-card-head div span {
+  color: #6f6a64;
+  font-size: 13px;
+}
+.review-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ede0ce;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.review-stars {
+  margin: 10px 0 0;
+  color: #f5a623;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+.review-comment {
+  margin: 8px 0 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.review-card-photos {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.review-card-photos img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* --- rating line + buttons on search result cards (customer-order.html) --- */
+#dish-grid .dish-rating {
+  margin: -6px 0 14px;
+  color: #6f6a64;
+  font-size: 14px;
+}
+#dish-grid .dish-rating .review-stars {
+  margin: 0;
+  font-size: 15px;
+}
+#dish-grid .dish-card-buttons {
+  display: flex;
+  gap: 8px;
+}
+#dish-grid .dish-card-buttons button {
+  flex: 1;
+}
+#dish-grid .dish-card .reviews-button {
+  border: 1px solid #cfc6ba;
+  background: #fffefb;
+  color: #292522;
+}
+#dish-grid .dish-card .reviews-button:hover {
+  background: #ede0ce;
+}
+
+/* --- tracking page (deliver-orders.html) --- */
+#rate-order-button {
+  width: auto;
+  margin: 4px 0 12px;
+  padding: 0 22px;
+}
+.order-link {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  padding: 0 22px;
+  text-decoration: none;
+}
+.demo-hint {
+  margin: 10px 0 0;
+}
+
+/* --- helpers --- */
+.demo-steps {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #ede0ce;
+  font-size: 15px;
+}
+.dish-reviews-order {
+  margin-top: 18px;
+}
+.review-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 50;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100% - 32px);
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #292522;
+  color: #faf7f2;
+  box-shadow: 0 12px 40px rgba(41, 37, 34, 0.3);
+  font-size: 15px;
+}
+.review-toast button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #faf7f2;
+  color: #292522;
+  font: 700 14px "Manrope", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* --- dish photos --- */
+.review-prompt-item .review-thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+}
+#dish-grid .dish-card .dish-card-photo {
+  flex: none;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  margin: -6px 0 14px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #ede0ce;
+}
+.dish-reviews-photo {
+  display: block;
+  width: 100%;
+  height: 180px;
+  margin-top: 14px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #ede0ce;
+}

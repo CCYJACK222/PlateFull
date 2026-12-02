@@ -2,6 +2,11 @@
 * {
   box-sizing: border-box;
 }
+/* fix: elements with display:flex/grid ignored the "hidden" attribute
+   (e.g. "No restaurant yet" stayed visible after creating a restaurant) */
+[hidden] {
+  display: none !important;
+}
 body {
   margin: 0;
   font-family: "Manrope", sans-serif;
@@ -934,18 +939,18 @@ footer {
   gap: 16px;
 }
 
-.dish-card {
+#dish-grid .dish-card {
   padding: 18px;
   border: 1px solid #e5e0d8;
   border-radius: 12px;
   background: #fffefb;
 }
 
-.dish-card h3 {
+#dish-grid .dish-card h3 {
   margin-top: 0;
 }
 
-.dish-card p:last-child {
+#dish-grid .dish-card p:last-child {
   font-weight: 700;
 }
 
@@ -1093,7 +1098,7 @@ footer {
   align-items: stretch;
 }
 
-.dish-card {
+#dish-grid .dish-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -1108,33 +1113,33 @@ footer {
     box-shadow 0.2s ease;
 }
 
-.dish-card:hover {
+#dish-grid .dish-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 24px rgba(41, 37, 34, 0.12);
 }
 
-.dish-card h3 {
+#dish-grid .dish-card h3 {
   margin: 0 0 10px;
   color: #292522;
   font-size: 20px;
   line-height: 1.3;
 }
 
-.dish-card p:first-of-type {
+#dish-grid .dish-card p:first-of-type {
   margin: 0 0 16px;
   color: #6f6a64;
   font-size: 14px;
   line-height: 1.5;
 }
 
-.dish-card p:last-of-type {
+#dish-grid .dish-card p:last-of-type {
   margin: auto 0 16px;
   color: #a6291f;
   font-size: 18px;
   font-weight: 700;
 }
 
-.dish-card button {
+#dish-grid .dish-card button {
   width: 100%;
   min-height: 44px;
   padding: 10px 14px;
@@ -1147,7 +1152,7 @@ footer {
   cursor: pointer;
 }
 
-.dish-card button:hover {
+#dish-grid .dish-card button:hover {
   background: #a6291f;
 }
 
@@ -1157,7 +1162,162 @@ footer {
     gap: 14px;
   }
 
-  .dish-card {
+  #dish-grid .dish-card {
     min-height: 190px;
   }
+}
+
+/*------------ fixes (Mahdiya) ------------*/
+/* The search-result card styles above are now limited to #dish-grid, so the
+   owner dashboard's dish cards keep their own layout and buttons. */
+
+/* Cart, search and tracking buttons had no styling */
+#open-cart-button,
+#dish-search-form button[type="submit"],
+#customize-form button[type="submit"],
+#place-order-button,
+#advance-order-status {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #292522;
+  color: #faf7f2;
+  font: 700 15px "Manrope", sans-serif;
+  cursor: pointer;
+}
+#open-cart-button:hover,
+#dish-search-form button[type="submit"]:hover,
+#customize-form button[type="submit"]:hover,
+#place-order-button:hover,
+#advance-order-status:hover {
+  background: #a6291f;
+}
+.dish-search > a,
+#cancel-customize,
+#close-cart,
+.cart-item button,
+.dashboard-logout {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid #cfc6ba;
+  border-radius: 9px;
+  background: #fffefb;
+  color: #292522;
+  font: 700 15px "Manrope", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.dashboard-logout {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+.dish-search > a:hover,
+#cancel-customize:hover,
+#close-cart:hover,
+.cart-item button:hover {
+  background: #ede0ce;
+}
+.dish-search > button,
+.dish-search > a {
+  margin-right: 8px;
+  vertical-align: middle;
+}
+#dish-search-form label {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Customize popup */
+#customize-dialog h2,
+#cart-dialog h2 {
+  margin: 0 0 6px;
+  font-size: 26px;
+}
+#customize-dish-name {
+  margin: 0;
+  color: #6f6a64;
+}
+#customize-form fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+#customize-form legend {
+  padding: 0 6px;
+  font-weight: 700;
+}
+#customize-form > label {
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+#customize-form > p {
+  font-size: 18px;
+}
+#customize-form > button,
+#cart-dialog > button {
+  margin: 4px 8px 0 0;
+}
+
+/* Cart: price and Remove button sat on one cramped line */
+.cart-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: center;
+}
+.cart-item p {
+  grid-column: 1;
+  margin: 0;
+}
+.cart-item p:first-child {
+  font-weight: 700;
+}
+.cart-item p:nth-child(2) {
+  color: #6f6a64;
+  font-size: 14px;
+}
+.cart-item strong {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 16px;
+}
+.cart-item button {
+  grid-column: 2;
+  grid-row: 2;
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+#cart-dialog > p:last-of-type {
+  font-size: 18px;
+}
+
+/* Tracking page */
+#order-dialog h2 {
+  margin-top: 0;
+  font-size: 28px;
+}
+#order-status {
+  font-weight: 700;
+}
+
+/* Phones: 150px side padding squeezed text to one word per line and made
+   the home page wider than the screen */
+@media (max-width: 768px) {
+  header h1 { font-size: 52px; }
+  header h2 { font-size: 22px; }
+  .about * { padding-left: 24px; padding-right: 24px; }
+  .about h1, .featured h1, .logos h1 { font-size: 38px; }
+  .about p, .logos p { font-size: 18px; letter-spacing: 0.01em; line-height: 1.4; }
+  .featured > h3, .featured > h1 { padding: 0 24px; }
+  .help { padding: 24px 24px 40px; }
+  .help ul { flex-direction: column; }
+  footer { padding: 40px 24px 24px; }
+  footer .top { flex-direction: column; gap: 32px; }
+  footer .links { flex-wrap: wrap; }
 }
