@@ -578,123 +578,6 @@
       </ul>
     </div>
 
-    <section class="dish-search" id="dish-search">
-      <h2>Search dishes</h2>
-      <button type="button" id="open-cart-button">
-        Cart (<span id="cart-count">0</span>)
-      </button>
-      <button type="button" id="track-order-button">Track my order</button>
-
-      <form id="dish-search-form">
-        <label for="dish-search-input">Search by dish name</label>
-        <input
-          id="dish-search-input"
-          type="search"
-          placeholder="Try pizza or ramen"
-        />
-
-        <label for="cuisine-filter">Cuisine</label>
-        <select id="cuisine-filter">
-          <option value="all">All cuisines</option>
-        </select>
-
-        <button type="submit">Search</button>
-      </form>
-
-      <p id="dish-result-count" aria-live="polite"></p>
-      <div id="dish-grid"></div>
-      <p id="dish-empty-state" hidden>
-        No dishes found. Try another name or cuisine.
-      </p>
-    </section>
-
-    <dialog id="customize-dialog" aria-labelledby="customize-title">
-      <h2 id="customize-title">Customize dish</h2>
-      <p id="customize-dish-name"></p>
-
-      <form id="customize-form">
-        <fieldset>
-          <legend>Portion</legend>
-          <label>
-            <input
-              type="radio"
-              name="portion"
-              value="Regular"
-              data-extra="0"
-              checked
-            />
-            Regular
-          </label>
-          <label>
-            <input type="radio" name="portion" value="Large" data-extra="3" />
-            Large (+$3.00)
-          </label>
-        </fieldset>
-
-        <fieldset>
-          <legend>Extra toppings</legend>
-          <label>
-            <input
-              type="checkbox"
-              name="topping"
-              value="Extra cheese"
-              data-extra="1.5"
-            />
-            Extra cheese (+$1.50)
-          </label>
-          <label>
-            <input
-              type="checkbox"
-              name="topping"
-              value="Avocado"
-              data-extra="2"
-            />
-            Avocado (+$2.00)
-          </label>
-        </fieldset>
-
-        <label for="special-instructions">Special instructions</label>
-        <textarea id="special-instructions" maxlength="250"></textarea>
-
-        <p>Total: <strong id="customize-price"></strong></p>
-        <button type="submit">Add to cart</button>
-        <button type="button" id="cancel-customize">Cancel</button>
-      </form>
-    </dialog>
-
-    <dialog id="cart-dialog" aria-labelledby="cart-title">
-      <h2 id="cart-title">Your cart</h2>
-      <div id="cart-items"></div>
-      <p id="cart-empty-state">Your cart is empty.</p>
-      <p>Total: <strong id="cart-total">$0.00</strong></p>
-      <button type="button" id="place-order-button">Place order</button>
-      <button type="button" id="close-cart">Close</button>
-    </dialog>
-
-    <dialog id="order-dialog" aria-labelledby="order-title">
-      <h2 id="order-title">Track your order</h2>
-      <p id="order-number"></p>
-      <p id="order-status"></p>
-
-      <ol id="order-status-list">
-        <li data-status="confirmed">Confirmed</li>
-        <li data-status="preparing">Preparing</li>
-        <li data-status="prepared">Prepared</li>
-        <li data-status="out for delivery">Out for delivery</li>
-        <li data-status="delivered">Delivered</li>
-      </ol>
-
-      <p id="order-complete" hidden>
-        Your order has been delivered and is complete.
-      </p>
-      <p id="no-order-message" hidden>You have not placed an order yet.</p>
-
-      <button type="button" id="advance-order-status" hidden>
-        Simulate next status (demo)
-      </button>
-      <button type="button" id="close-order-dialog">Close</button>
-    </dialog>
-
     <!--logos-->
     <div class="logos">
       <div class="logos-text">
@@ -716,7 +599,7 @@
         />
         <div class="card-text">
           <h3>Start Ordering</h3>
-          <a href="#">Start Ordering →</a>
+          <a href="customer-order.html">Start Ordering →</a>
         </div>
       </li>
       <li class="card">
@@ -726,7 +609,7 @@
         />
         <div class="card-text">
           <h3>Start Delivering</h3>
-          <a href="#">Deliver Orders →</a>
+          <a href="deliver-orders.html">Deliver Orders →</a>
         </div>
       </li>
       <li class="card">
