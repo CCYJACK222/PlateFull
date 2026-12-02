@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlateFull</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="00-home-style.css" />
+    <link rel="stylesheet" href="reviews.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="page-brand" href="00-home.html">
+        <img
+          src="imageFolder/platefull-logo.png"
+          alt="PlateFull logo"
+          width="48"
+          height="49"
+        />
+        <span>PlateFull</span>
+      </a>
+
+      <div class="rightAlign">
+        <a class="nav-button" href="00-home.html">Home</a>
+        <a class="nav-button" href="customer-order.html">Start Ordering</a>
+        <a class="nav-button" href="deliver-orders.html">Track Order</a>
+      </div>
+    </nav>
+
+    <main class="page-main">
+      <section id="order-dialog" aria-labelledby="order-title">
+        <h2 id="order-title">Track your order</h2>
+        <p id="order-number"></p>
+        <p id="order-status"></p>
+
+        <ol id="order-status-list">
+          <li data-status="confirmed">Confirmed</li>
+          <li data-status="preparing">Preparing</li>
+          <li data-status="prepared">Prepared</li>
+          <li data-status="out for delivery">Out for delivery</li>
+          <li data-status="delivered">Delivered</li>
+        </ol>
+
+        <p id="order-complete" hidden>
+          Your order has been delivered and is complete.
+        </p>
+        <p id="no-order-message" hidden>You have not placed an order yet.</p>
+
+        <button type="button" id="advance-order-status" hidden>
+          Simulate next status (demo)
+        </button>
+      </section>
+      <script src="deliver-orders.js"></script>
+      <script src="reviews.js"></script>
+    </main>
+  </body>
+</html>

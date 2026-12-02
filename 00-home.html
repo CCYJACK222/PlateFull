@@ -13,6 +13,7 @@
     />
 
     <link rel="stylesheet" href="00-home-style.css" />
+    <link rel="stylesheet" href="reviews.css" />
   </head>
   <body>
     <!-- nav bar -->
@@ -423,7 +424,7 @@
         <li>
           <a href="#">
             <img
-              src="imageFolder/hunger_plate.jpg"
+              src="imageFolder/dishes/margherita-pizza.jpg"
               alt="Margherita Pizza"
               loading="lazy"
             />
@@ -441,7 +442,7 @@
         <li>
           <a href="#">
             <img
-              src="imageFolder/hunger_plate.jpg"
+              src="imageFolder/dishes/tiramisu.jpg"
               alt="Tiramisu"
               loading="lazy"
             />
@@ -459,7 +460,7 @@
         <li>
           <a href="#">
             <img
-              src="imageFolder/hunger_plate.jpg"
+              src="imageFolder/dishes/spicy-tuna-roll.jpg"
               alt="Spicy Tuna Roll"
               loading="lazy"
             />
@@ -477,7 +478,7 @@
         <li>
           <a href="#">
             <img
-              src="imageFolder/hunger_plate.jpg"
+              src="imageFolder/dishes/tonkotsu-ramen.jpg"
               alt="Tonkotsu Ramen"
               loading="lazy"
             />
@@ -495,7 +496,7 @@
         <li>
           <a href="#">
             <img
-              src="imageFolder/hunger_plate.jpg"
+              src="imageFolder/dishes/carne-asada-tacos.jpg"
               alt="Carne Asada Tacos"
               loading="lazy"
             />
@@ -513,7 +514,7 @@
         <li>
           <a href="#">
             <img
-              src="imageFolder/hunger_plate.jpg"
+              src="imageFolder/dishes/lamb-biryani.jpg"
               alt="Lamb Biryani"
               loading="lazy"
             />
@@ -528,197 +529,8 @@
             </div>
           </a>
         </li>
-        <li>
-          <a href="#">
-            <img
-              src="imageFolder/hunger_plate.jpg"
-              alt="Chana Masala"
-              loading="lazy"
-            />
-            <h3>Chana Masala</h3>
-            <p>Saffron &amp; Spice</p>
-            <div>
-              <span
-                style="--rating: 4.29"
-                aria-label="4.3 out of 5 stars"
-              ></span>
-              <span>4.3 (17)</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <img
-              src="imageFolder/hunger_plate.jpg"
-              alt="Butter Chicken"
-              loading="lazy"
-            />
-            <h3>Butter Chicken</h3>
-            <p>Saffron &amp; Spice</p>
-            <div>
-              <span
-                style="--rating: 4.27"
-                aria-label="4.3 out of 5 stars"
-              ></span>
-              <span>4.3 (11)</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <img
-              src="imageFolder/hunger_plate.jpg"
-              alt="Bourbon Pecan Pie"
-              loading="lazy"
-            />
-            <h3>Bourbon Pecan Pie</h3>
-            <p>Smokehouse 54</p>
-            <div>
-              <span
-                style="--rating: 4.2"
-                aria-label="4.2 out of 5 stars"
-              ></span>
-              <span>4.2 (10)</span>
-            </div>
-          </a>
-        </li>
-        <li>
-          <a href="#">
-            <img
-              src="imageFolder/hunger_plate.jpg"
-              alt="Churros with Chocolate"
-              loading="lazy"
-            />
-            <h3>Churros with Chocolate</h3>
-            <p>Casa Verde Taqueria</p>
-            <div>
-              <span
-                style="--rating: 4.2"
-                aria-label="4.2 out of 5 stars"
-              ></span>
-              <span>4.2 (15)</span>
-            </div>
-          </a>
-        </li>
       </ul>
     </div>
-
-    <section class="dish-search" id="dish-search">
-      <h2>Search dishes</h2>
-      <button type="button" id="open-cart-button">
-        Cart (<span id="cart-count">0</span>)
-      </button>
-      <button type="button" id="track-order-button">Track my order</button>
-
-      <form id="dish-search-form">
-        <label for="dish-search-input">Search by dish name</label>
-        <input
-          id="dish-search-input"
-          type="search"
-          placeholder="Try pizza or ramen"
-        />
-
-        <label for="cuisine-filter">Cuisine</label>
-        <select id="cuisine-filter">
-          <option value="all">All cuisines</option>
-        </select>
-
-        <button type="submit">Search</button>
-      </form>
-
-      <p id="dish-result-count" aria-live="polite"></p>
-      <div id="dish-grid"></div>
-      <p id="dish-empty-state" hidden>
-        No dishes found. Try another name or cuisine.
-      </p>
-    </section>
-
-    <dialog id="customize-dialog" aria-labelledby="customize-title">
-      <h2 id="customize-title">Customize dish</h2>
-      <p id="customize-dish-name"></p>
-
-      <form id="customize-form">
-        <fieldset>
-          <legend>Portion</legend>
-          <label>
-            <input
-              type="radio"
-              name="portion"
-              value="Regular"
-              data-extra="0"
-              checked
-            />
-            Regular
-          </label>
-          <label>
-            <input type="radio" name="portion" value="Large" data-extra="3" />
-            Large (+$3.00)
-          </label>
-        </fieldset>
-
-        <fieldset>
-          <legend>Extra toppings</legend>
-          <label>
-            <input
-              type="checkbox"
-              name="topping"
-              value="Extra cheese"
-              data-extra="1.5"
-            />
-            Extra cheese (+$1.50)
-          </label>
-          <label>
-            <input
-              type="checkbox"
-              name="topping"
-              value="Avocado"
-              data-extra="2"
-            />
-            Avocado (+$2.00)
-          </label>
-        </fieldset>
-
-        <label for="special-instructions">Special instructions</label>
-        <textarea id="special-instructions" maxlength="250"></textarea>
-
-        <p>Total: <strong id="customize-price"></strong></p>
-        <button type="submit">Add to cart</button>
-        <button type="button" id="cancel-customize">Cancel</button>
-      </form>
-    </dialog>
-
-    <dialog id="cart-dialog" aria-labelledby="cart-title">
-      <h2 id="cart-title">Your cart</h2>
-      <div id="cart-items"></div>
-      <p id="cart-empty-state">Your cart is empty.</p>
-      <p>Total: <strong id="cart-total">$0.00</strong></p>
-      <button type="button" id="place-order-button">Place order</button>
-      <button type="button" id="close-cart">Close</button>
-    </dialog>
-
-    <dialog id="order-dialog" aria-labelledby="order-title">
-      <h2 id="order-title">Track your order</h2>
-      <p id="order-number"></p>
-      <p id="order-status"></p>
-
-      <ol id="order-status-list">
-        <li data-status="confirmed">Confirmed</li>
-        <li data-status="preparing">Preparing</li>
-        <li data-status="prepared">Prepared</li>
-        <li data-status="out for delivery">Out for delivery</li>
-        <li data-status="delivered">Delivered</li>
-      </ol>
-
-      <p id="order-complete" hidden>
-        Your order has been delivered and is complete.
-      </p>
-      <p id="no-order-message" hidden>You have not placed an order yet.</p>
-
-      <button type="button" id="advance-order-status" hidden>
-        Simulate next status (demo)
-      </button>
-      <button type="button" id="close-order-dialog">Close</button>
-    </dialog>
 
     <!--logos-->
     <div class="logos">
@@ -741,7 +553,7 @@
         />
         <div class="card-text">
           <h3>Start Ordering</h3>
-          <a href="#">Start Ordering →</a>
+          <a href="customer-order.html">Start Ordering →</a>
         </div>
       </li>
       <li class="card">
@@ -751,7 +563,7 @@
         />
         <div class="card-text">
           <h3>Start Delivering</h3>
-          <a href="#">Deliver Orders →</a>
+          <a href="deliver-orders.html">Deliver Orders →</a>
         </div>
       </li>
       <li class="card">
@@ -815,8 +627,8 @@
           <div class="column">
             <h3>Features</h3>
             <ul>
-              <li><a href="#">Order Food</a></li>
-              <li><a href="#">Track your Order</a></li>
+              <li><a href="customer-order.html">Order Food</a></li>
+              <li><a href="deliver-orders.html">Track your Order</a></li>
               <li><a href="#">Become a Driver</a></li>
               <li><a href="#">Partner With Us</a></li>
               <li><a href="#">PlateFull App</a></li>
@@ -849,6 +661,6 @@
     </footer>
 
     <script src="00-home-auth.js"></script>
-    <script src="00-home-customer.js"></script>
+    <script src="reviews.js"></script>
   </body>
 </html>
