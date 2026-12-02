@@ -88,7 +88,12 @@ function renderDishes() {
       currency: "USD",
     }).format(dish.price);
 
-    card.append(name, details, price);
+    const customizeButton = document.createElement("button");
+    customizeButton.type = "button";
+    customizeButton.textContent = "Customize";
+    customizeButton.dataset.dishName = dish.name;
+
+    card.append(name, details, price, customizeButton);
     dishGrid.append(card);
   });
 }
@@ -102,3 +107,163 @@ searchInput.addEventListener("input", renderDishes);
 cuisineFilter.addEventListener("change", renderDishes);
 
 renderDishes();
+
+const customizeDialog = document.getElementById("customize-dialog");
+const customizeForm = document.getElementById("customize-form");
+const cartDialog = document.getElementById("cart-dialog");
+const cartItemsElement = document.getElementById("cart-items");
+const cartCountElement = document.getElementById("cart-count");
+
+let selectedDish = null;
+
+function formatPrice(amount) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(amount);
+}
+
+function getCart() {
+  try {
+    const cart = JSON.parse(localStorage.getItem("platefull_cart") || "[]");
+    return Array.isArray(cart) ? cart : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCart(cart) {
+  localStorage.setItem("platefull_cart", JSON.stringify(cart));
+}
+
+function updateCustomizePrice() {
+  if (!selectedDish) return;
+
+  const portion = customizeForm.querySelector('input[name="portion"]:checked');
+  const toppings = [
+    ...customizeForm.querySelectorAll('input[name="topping"]:checked'),
+  ];
+
+  const extraPrice =
+    Number(portion.dataset.extra) +
+    toppings.reduce(
+      (total, topping) => total + Number(topping.dataset.extra),
+      0,
+    );
+
+  document.getElementById("customize-price").textContent = formatPrice(
+    selectedDish.price + extraPrice,
+  );
+}
+
+function renderCart() {
+  const cart = getCart();
+  cartItemsElement.replaceChildren();
+
+  document.getElementById("cart-empty-state").hidden = cart.length > 0;
+  cartCountElement.textContent = cart.length;
+
+  cart.forEach((item) => {
+    const row = document.createElement("article");
+    row.className = "cart-item";
+
+    const description = document.createElement("p");
+    const toppingText = item.toppings.length
+      ? `, ${item.toppings.join(", ")}`
+      : "";
+    description.textContent = `${item.name} — ${item.portion}${toppingText}`;
+
+    const instructions = document.createElement("p");
+    instructions.textContent = item.instructions
+      ? `Instructions: ${item.instructions}`
+      : "No special instructions";
+
+    const price = document.createElement("strong");
+    price.textContent = formatPrice(item.price);
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.dataset.removeCartItem = item.id;
+
+    row.append(description, instructions, price, removeButton);
+    cartItemsElement.append(row);
+  });
+
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+  document.getElementById("cart-total").textContent = formatPrice(total);
+}
+
+document.getElementById("dish-grid").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-dish-name]");
+  if (!button) return;
+
+  selectedDish = dishes.find((dish) => dish.name === button.dataset.dishName);
+  if (!selectedDish) return;
+
+  customizeForm.reset();
+  document.getElementById("customize-dish-name").textContent =
+    `${selectedDish.name} — ${formatPrice(selectedDish.price)}`;
+
+  updateCustomizePrice();
+  customizeDialog.showModal();
+});
+
+customizeForm.addEventListener("change", updateCustomizePrice);
+
+customizeForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!selectedDish) return;
+
+  const portion = customizeForm.querySelector('input[name="portion"]:checked');
+  const toppings = [
+    ...customizeForm.querySelectorAll('input[name="topping"]:checked'),
+  ];
+
+  const extraPrice =
+    Number(portion.dataset.extra) +
+    toppings.reduce(
+      (total, topping) => total + Number(topping.dataset.extra),
+      0,
+    );
+
+  const cart = getCart();
+  cart.push({
+    id: crypto.randomUUID(),
+    name: selectedDish.name,
+    portion: portion.value,
+    toppings: toppings.map((topping) => topping.value),
+    instructions: document.getElementById("special-instructions").value.trim(),
+    price: selectedDish.price + extraPrice,
+  });
+
+  saveCart(cart);
+  renderCart();
+  customizeDialog.close();
+});
+
+document.getElementById("open-cart-button").addEventListener("click", () => {
+  renderCart();
+  cartDialog.showModal();
+});
+
+document.getElementById("close-cart").addEventListener("click", () => {
+  cartDialog.close();
+});
+
+document.getElementById("cancel-customize").addEventListener("click", () => {
+  customizeDialog.close();
+});
+
+cartItemsElement.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-remove-cart-item]");
+  if (!button) return;
+
+  const updatedCart = getCart().filter(
+    (item) => item.id !== button.dataset.removeCartItem,
+  );
+  saveCart(updatedCart);
+  renderCart();
+});
+
+renderCart();
