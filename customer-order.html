@@ -118,30 +118,6 @@
         <button type="button" id="place-order-button">Place order</button>
         <button type="button" id="close-cart">Close</button>
       </dialog>
-
-      <dialog id="order-dialog" aria-labelledby="order-title">
-        <h2 id="order-title">Track your order</h2>
-        <p id="order-number"></p>
-        <p id="order-status"></p>
-
-        <ol id="order-status-list">
-          <li data-status="confirmed">Confirmed</li>
-          <li data-status="preparing">Preparing</li>
-          <li data-status="prepared">Prepared</li>
-          <li data-status="out for delivery">Out for delivery</li>
-          <li data-status="delivered">Delivered</li>
-        </ol>
-
-        <p id="order-complete" hidden>
-          Your order has been delivered and is complete.
-        </p>
-        <p id="no-order-message" hidden>You have not placed an order yet.</p>
-
-        <button type="button" id="advance-order-status" hidden>
-          Simulate next status (demo)
-        </button>
-        <button type="button" id="close-order-dialog">Close</button>
-      </dialog>
     </main>
     <script src="customer-order.js"></script>
   </body>
