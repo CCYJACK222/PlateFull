@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlateFull</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="00-home-style.css" />
+  </head>
+  <body>
+    <!-- nav bar -->
+    <nav class="navbar">
+      <div class="leftAlign">
+        <img
+          src="imageFolder/platefull-logo.png"
+          alt="PlateFull logo"
+          width="48"
+          height="49"
+        />
+        <h2>PlateFull</h2>
+      </div>
+      <!-- Turning Login button into a function-->
+      <div class="rightAlign">
+        <button type="button" class="nav-button" data-auth-mode="signup">
+          Sign Up
+        </button>
+        <button
+          type="button"
+          class="nav-button btn-login"
+          data-auth-mode="login"
+        >
+          Login
+        </button>
+      </div>
+    </nav>
+
+    <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+      <div class="auth-dialog-header">
+        <div>
+          <p class="auth-eyebrow">PlateFull</p>
+          <h2 id="auth-title">Welcome back</h2>
+        </div>
+        <button
+          type="button"
+          class="auth-close"
+          id="auth-close"
+          aria-label="Close login"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Account access">
+        <button
+          type="button"
+          id="login-tab"
+          role="tab"
+          aria-selected="true"
+          data-auth-tab="login"
+        >
+          Login
+        </button>
+        <button
+          type="button"
+          id="signup-tab"
+          role="tab"
+          aria-selected="false"
+          data-auth-tab="signup"
+        >
+          Sign up
+        </button>
+      </div>
+
+      <form id="auth-form" novalidate>
+        <div class="form-field signup-only" hidden>
+          <label for="auth-name">Name</label>
+          <input
+            id="auth-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            minlength="2"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="auth-role">Account type</label>
+          <select id="auth-role" name="role">
+            <option value="customer">Customer</option>
+            <option value="owner">Restaurant owner</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="auth-email">Email</label>
+          <input
+            id="auth-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="auth-password">Password</label>
+          <input
+            id="auth-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            minlength="8"
+            required
+          />
+          <p class="password-help signup-only" hidden>
+            Use at least 8 characters.
+          </p>
+        </div>
+
+        <p class="auth-error" id="auth-error" role="alert" hidden></p>
+        <button type="submit" class="auth-submit" id="auth-submit">
+          Login
+        </button>
+      </form>
+    </dialog>
+
+    <dialog
+      class="dashboard-dialog"
+      id="owner-dashboard"
+      aria-labelledby="dashboard-title"
+    >
+      <div class="auth-dialog-header">
+        <div>
+          <p class="auth-eyebrow">Restaurant owner</p>
+          <h2 id="dashboard-title">Your dashboard</h2>
+        </div>
+        <div class="dashboard-actions">
+          <button
+            type="button"
+            class="nav-button dashboard-logout"
+            id="dashboard-logout"
+          >
+            Logout
+          </button>
+          <button
+            type="button"
+            class="auth-close"
+            id="dashboard-close"
+            aria-label="Close dashboard"
+          >
+            &times;
+          </button>
+        </div>
+      </div>
+      <p class="dashboard-intro" id="dashboard-intro"></p>
+      <section
+        id="restaurant-list"
+        class="restaurant-list"
+        aria-live="polite"
+      ></section>
+      <button
+        type="button"
+        class="auth-submit dashboard-start"
+        id="start-restaurant"
+      >
+        Start a restaurant
+      </button>
+      <form id="restaurant-form" class="restaurant-form" hidden>
+        <h3>Create a restaurant profile</h3>
+        <div class="form-field">
+          <label for="restaurant-name">Restaurant name</label>
+          <input
+            id="restaurant-name"
+            name="restaurantName"
+            type="text"
+            minlength="2"
+            required
+          />
+        </div>
+        <div class="form-field">
+          <label for="restaurant-address">Location / address</label>
+          <input id="restaurant-address" name="address" type="text" required />
+        </div>
+        <div class="form-field">
+          <label for="restaurant-description">About your restaurant</label>
+          <textarea
+            id="restaurant-description"
+            name="description"
+            rows="3"
+            maxlength="300"
+          ></textarea>
+        </div>
+        <div class="form-field">
+          <label for="restaurant-hours">Hours</label>
+          <textarea
+            id="restaurant-hours"
+            name="hours"
+            rows="3"
+            placeholder="Mon-Fri: 9:00 AM - 9:00 PM"
+          ></textarea>
+        </div>
+        <div class="form-field">
+          <label for="restaurant-phone">Phone (optional)</label>
+          <input
+            id="restaurant-phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+          />
+        </div>
+        <p class="auth-error" id="restaurant-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="button" class="secondary-button" id="cancel-restaurant">
+            Cancel
+          </button>
+          <button type="submit" class="auth-submit">Save restaurant</button>
+        </div>
+      </form>
+
+      <section
+        class="restaurant-management"
+        id="restaurant-management"
+        hidden
+      >
+        <div class="management-heading">
+          <button
+            type="button"
+            class="secondary-button"
+            id="back-to-restaurants"
+          >
+            ← Restaurants
+          </button>
+          <div>
+            <h3 id="management-restaurant-name"></h3>
+            <p id="management-restaurant-details"></p>
+          </div>
+          <button
+            type="button"
+            class="secondary-button"
+            id="edit-restaurant"
+          >
+            Edit profile
+          </button>
+        </div>
+        <div id="menus-list" class="menus-list" aria-live="polite"></div>
+        <button
+          type="button"
+          class="auth-submit management-add"
+          id="add-menu"
+        >
+          Add menu
+        </button>
+
+        <form id="menu-form" class="management-form" hidden>
+          <h3>Create a menu</h3>
+          <div class="form-field">
+            <label for="menu-name">Menu name</label>
+            <input
+              id="menu-name"
+              name="menuName"
+              type="text"
+              minlength="2"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="menu-description">Description (optional)</label>
+            <textarea
+              id="menu-description"
+              name="menuDescription"
+              rows="2"
+              maxlength="300"
+            ></textarea>
+          </div>
+          <p class="auth-error" id="menu-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="button" class="secondary-button" id="cancel-menu">
+              Cancel
+            </button>
+            <button type="submit" class="auth-submit">Save menu</button>
+          </div>
+        </form>
+
+        <form id="dish-form" class="management-form" hidden>
+          <h3 id="dish-form-title">Add a dish</h3>
+          <div class="form-field">
+            <label for="dish-name">Dish name</label>
+            <input
+              id="dish-name"
+              name="dishName"
+              type="text"
+              minlength="2"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="dish-description">Description</label>
+            <textarea
+              id="dish-description"
+              name="dishDescription"
+              rows="2"
+              maxlength="300"
+            ></textarea>
+          </div>
+          <div class="form-field">
+            <label for="dish-price">Price</label>
+            <input
+              id="dish-price"
+              name="dishPrice"
+              type="number"
+              min="0"
+              step="0.01"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="dish-category">Category</label>
+            <select id="dish-category" name="dishCategory" required>
+              <option value="">Choose a category</option>
+              <option>Appetizer</option>
+              <option>Main</option>
+              <option>Side</option>
+              <option>Dessert</option>
+              <option>Drink</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="dish-photo">Photo (optional)</label>
+            <input
+              id="dish-photo"
+              name="dishPhoto"
+              type="file"
+              accept="image/*"
+            />
+            <p class="password-help">
+              Images are resized and stored in this browser.
+            </p>
+            <img
+              id="dish-photo-preview"
+              class="dish-photo-preview"
+              alt="Selected dish photo preview"
+              hidden
+            />
+          </div>
+          <p class="auth-error" id="dish-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="button" class="secondary-button" id="cancel-dish">
+              Cancel
+            </button>
+            <button type="submit" class="auth-submit">Save dish</button>
+          </div>
+        </form>
+      </section>
+    </dialog>
+
+    <header>
+      <h1>Pull Up A Chair</h1>
+      <h2>
+        Order from local favorites and discover the dishes people can’t stop
+        talking about.
+      </h2>
+    </header>
+
+    <!--about-->
+    <div class="about">
+      <h3>The Better Way to Order</h3>
+      <h1>What is PlateFull?</h1>
+      <p>
+        Ever ordered from a highly rated restaurant and been let down by your
+        meal? You can’t efficiently find the rated dish not just the rated
+        restaurant.<br /><br />
+
+        With PlateFull users can see ratings, photos, and reviews for each
+        individual dish, so you know exactly what’s worth ordering before you
+        order it. Found something that looks great? Order it right here, all in
+        one place.<br /><br />
+
+        That means fewer disappointing meals, and more hidden gems you might
+        have missed. And for restaurants, it’s a chance to show off their best
+        dishes and get recognized for what they do best.
+      </p>
+    </div>
+
+    <!--featured dishes-->
+    <div class="featured">
+      <h3>Popular Near You</h3>
+      <h1>Order the Dish not the Restaurant</h1>
+
+      <ul>
+        <li>
+          <a href="#">
+            <img
+              src="imageFolder/hunger_plate.jpg"
+              alt="Margherita Pizza"
+              loading="lazy"
+            />
+            <h3>Margherita Pizza</h3>
+            <p>Bella Notte Trattoria</p>
+            <div>
+              <span
+                style="--rating: 4.9"
+                aria-label="4.9 out of 5 stars"
+              ></span>
+              <span>4.9 (10)</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <img
+              src="imageFolder/hunger_plate.jpg"
+              alt="Tiramisu"
+              loading="lazy"
+            />
+            <h3>Tiramisu</h3>
+            <p>Bella Notte Trattoria</p>
+            <div>
+              <span
+                style="--rating: 4.75"
+                aria-label="4.8 out of 5 stars"
+              ></span>
+              <span>4.8 (12)</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <img
+              src="imageFolder/hunger_plate.jpg"
+              alt="Spicy Tuna Roll"
+              loading="lazy"
+            />
+            <h3>Spicy Tuna Roll</h3>
+            <p>Sakura Street</p>
+            <div>
+              <span
+                style="--rating: 4.5"
+                aria-label="4.5 out of 5 stars"
+              ></span>
+              <span>4.5 (6)</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <img
+              src="imageFolder/hunger_plate.jpg"
+              alt="Tonkotsu Ramen"
+              loading="lazy"
+            />
+            <h3>Tonkotsu Ramen</h3>
+            <p>Sakura Street</p>
+            <div>
+              <span
+                style="--rating: 4.5"
+                aria-label="4.5 out of 5 stars"
+              ></span>
+              <span>4.5 (10)</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <img
+              src="imageFolder/hunger_plate.jpg"
+              alt="Carne Asada Tacos"
+              loading="lazy"
+            />
+            <h3>Carne Asada Tacos</h3>
+            <p>Casa Verde Taqueria</p>
+            <div>
+              <span
+                style="--rating: 4.5"
+                aria-label="4.5 out of 5 stars"
+              ></span>
+              <span>4.5 (12)</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <img
+              src="imageFolder/hunger_plate.jpg"
+              alt="Lamb Biryani"
+              loading="lazy"
+            />
+            <h3>Lamb Biryani</h3>
+            <p>Saffron &amp; Spice</p>
+            <div>
+              <span
+                style="--rating: 4.31"
+                aria-label="4.3 out of 5 stars"
+              ></span>
+              <span>4.3 (16)</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <img
+              src="imageFolder/hunger_plate.jpg"
+              alt="Chana Masala"
+              loading="lazy"
+            />
+            <h3>Chana Masala</h3>
+            <p>Saffron &amp; Spice</p>
+            <div>
+              <span
+                style="--rating: 4.29"
+                aria-label="4.3 out of 5 stars"
+              ></span>
+              <span>4.3 (17)</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <img
+              src="imageFolder/hunger_plate.jpg"
+              alt="Butter Chicken"
+              loading="lazy"
+            />
+            <h3>Butter Chicken</h3>
+            <p>Saffron &amp; Spice</p>
+            <div>
+              <span
+                style="--rating: 4.27"
+                aria-label="4.3 out of 5 stars"
+              ></span>
+              <span>4.3 (11)</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <img
+              src="imageFolder/hunger_plate.jpg"
+              alt="Bourbon Pecan Pie"
+              loading="lazy"
+            />
+            <h3>Bourbon Pecan Pie</h3>
+            <p>Smokehouse 54</p>
+            <div>
+              <span
+                style="--rating: 4.2"
+                aria-label="4.2 out of 5 stars"
+              ></span>
+              <span>4.2 (10)</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <img
+              src="imageFolder/hunger_plate.jpg"
+              alt="Churros with Chocolate"
+              loading="lazy"
+            />
+            <h3>Churros with Chocolate</h3>
+            <p>Casa Verde Taqueria</p>
+            <div>
+              <span
+                style="--rating: 4.2"
+                aria-label="4.2 out of 5 stars"
+              ></span>
+              <span>4.2 (15)</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <section class="dish-search" id="dish-search">
+      <h2>Search dishes</h2>
+      <button type="button" id="open-cart-button">
+        Cart (<span id="cart-count">0</span>)
+      </button>
+      <button type="button" id="track-order-button">Track my order</button>
+
+      <form id="dish-search-form">
+        <label for="dish-search-input">Search by dish name</label>
+        <input
+          id="dish-search-input"
+          type="search"
+          placeholder="Try pizza or ramen"
+        />
+
+        <label for="cuisine-filter">Cuisine</label>
+        <select id="cuisine-filter">
+          <option value="all">All cuisines</option>
+        </select>
+
+        <button type="submit">Search</button>
+      </form>
+
+      <p id="dish-result-count" aria-live="polite"></p>
+      <div id="dish-grid"></div>
+      <p id="dish-empty-state" hidden>
+        No dishes found. Try another name or cuisine.
+      </p>
+    </section>
+
+    <dialog id="customize-dialog" aria-labelledby="customize-title">
+      <h2 id="customize-title">Customize dish</h2>
+      <p id="customize-dish-name"></p>
+
+      <form id="customize-form">
+        <fieldset>
+          <legend>Portion</legend>
+          <label>
+            <input
+              type="radio"
+              name="portion"
+              value="Regular"
+              data-extra="0"
+              checked
+            />
+            Regular
+          </label>
+          <label>
+            <input type="radio" name="portion" value="Large" data-extra="3" />
+            Large (+$3.00)
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Extra toppings</legend>
+          <label>
+            <input
+              type="checkbox"
+              name="topping"
+              value="Extra cheese"
+              data-extra="1.5"
+            />
+            Extra cheese (+$1.50)
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              name="topping"
+              value="Avocado"
+              data-extra="2"
+            />
+            Avocado (+$2.00)
+          </label>
+        </fieldset>
+
+        <label for="special-instructions">Special instructions</label>
+        <textarea id="special-instructions" maxlength="250"></textarea>
+
+        <p>Total: <strong id="customize-price"></strong></p>
+        <button type="submit">Add to cart</button>
+        <button type="button" id="cancel-customize">Cancel</button>
+      </form>
+    </dialog>
+
+    <dialog id="cart-dialog" aria-labelledby="cart-title">
+      <h2 id="cart-title">Your cart</h2>
+      <div id="cart-items"></div>
+      <p id="cart-empty-state">Your cart is empty.</p>
+      <p>Total: <strong id="cart-total">$0.00</strong></p>
+      <button type="button" id="place-order-button">Place order</button>
+      <button type="button" id="close-cart">Close</button>
+    </dialog>
+
+    <dialog id="order-dialog" aria-labelledby="order-title">
+      <h2 id="order-title">Track your order</h2>
+      <p id="order-number"></p>
+      <p id="order-status"></p>
+
+      <ol id="order-status-list">
+        <li data-status="confirmed">Confirmed</li>
+        <li data-status="preparing">Preparing</li>
+        <li data-status="prepared">Prepared</li>
+        <li data-status="out for delivery">Out for delivery</li>
+        <li data-status="delivered">Delivered</li>
+      </ol>
+
+      <p id="order-complete" hidden>
+        Your order has been delivered and is complete.
+      </p>
+      <p id="no-order-message" hidden>You have not placed an order yet.</p>
+
+      <button type="button" id="advance-order-status" hidden>
+        Simulate next status (demo)
+      </button>
+      <button type="button" id="close-order-dialog">Close</button>
+    </dialog>
+
+    <!--logos-->
+    <div class="logos">
+      <div class="logos-text">
+        <h1>Local Gems and Fan Favorites</h1>
+        <p>
+          Explore countless restaurants where every dish is rated by real
+          customers, so you know what’s worth ordering.
+        </p>
+      </div>
+      <img src="imageFolder/logos.png" alt="logos" />
+    </div>
+
+    <!--featured dish cards-->
+    <ul class="feature-cards">
+      <li class="card">
+        <img
+          src="imageFolder/userAccount/customer.png"
+          alt="Person ordering food on their phone"
+        />
+        <div class="card-text">
+          <h3>Start Ordering</h3>
+          <a href="#">Start Ordering →</a>
+        </div>
+      </li>
+      <li class="card">
+        <img
+          src="imageFolder/userAccount/driver.png"
+          alt="Driver with a car and delivery map"
+        />
+        <div class="card-text">
+          <h3>Start Delivering</h3>
+          <a href="#">Deliver Orders →</a>
+        </div>
+      </li>
+      <li class="card">
+        <img
+          src="imageFolder/userAccount/restaurant.png"
+          alt="Restaurant storefront"
+        />
+        <div class="card-text">
+          <h3>List your Restaurant</h3>
+          <a href="#">List your Restaurant →</a>
+        </div>
+      </li>
+    </ul>
+
+    <!--help-->
+    <section class="help">
+      <h2>Let Us Help</h2>
+
+      <ul class="help-list">
+        <li class="help-item">
+          <h3>Account Details</h3>
+          <p>
+            Whether you’re creating a new account or managing an existing one,
+            let us know how we can help with any questions or concerns you have.
+          </p>
+          <a href="#">Account Support</a>
+        </li>
+        <li class="help-item">
+          <h3>Driver Concerns</h3>
+          <p>
+            We want every delivery to be a great experience, for both our
+            customers and our drivers. If any conflicts or concerns come up,
+            we’re here to help.
+          </p>
+          <a href="#">Driver Support</a>
+        </li>
+        <li class="help-item">
+          <h3>Creating a Business</h3>
+          <p>
+            Bringing your business to PlateFull is a great way to reach more
+            customers. If you have questions about setting up your account or
+            managing your restaurant, we’re happy to help.
+          </p>
+          <a href="#">Partner Support</a>
+        </li>
+      </ul>
+    </section>
+
+    <!--footer - contact-->
+    <footer class="footer">
+      <div class="top">
+        <div class="brand">
+          <h2>PlateFull</h2>
+          <p>
+            PlateFull rates the dish not just the restaurant. View real photos,
+            ratings, and reviews for every item, then order the meals you know
+            you’ll love, all in one place.
+          </p>
+        </div>
+        <div class="links">
+          <div class="column">
+            <h3>Features</h3>
+            <ul>
+              <li><a href="#">Order Food</a></li>
+              <li><a href="#">Track your Order</a></li>
+              <li><a href="#">Become a Driver</a></li>
+              <li><a href="#">Partner With Us</a></li>
+              <li><a href="#">PlateFull App</a></li>
+            </ul>
+          </div>
+          <div class="column">
+            <h3>Learn more</h3>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">How It Works</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">News</a></li>
+            </ul>
+          </div>
+          <div class="column">
+            <h3>Support</h3>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="bottom">
+        <p>&copy; 2026 PlateFull. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="00-home-auth.js"></script>
+    <script src="00-home-customer.js"></script>
+  </body>
+</html>
