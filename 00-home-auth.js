@@ -18,8 +18,31 @@ const restaurantList = document.getElementById("restaurant-list");
 const startRestaurantButton = document.getElementById("start-restaurant");
 const restaurantForm = document.getElementById("restaurant-form");
 const restaurantError = document.getElementById("restaurant-error");
+const restaurantManagement = document.getElementById("restaurant-management");
+const cancelRestaurantButton = document.getElementById("cancel-restaurant");
+const backToRestaurantsButton = document.getElementById("back-to-restaurants");
+const editRestaurantButton = document.getElementById("edit-restaurant");
+const managementRestaurantName = document.getElementById("management-restaurant-name");
+const managementRestaurantDetails = document.getElementById("management-restaurant-details");
+const menusList = document.getElementById("menus-list");
+const addMenuButton = document.getElementById("add-menu");
+const menuForm = document.getElementById("menu-form");
+const menuError = document.getElementById("menu-error");
+const cancelMenuButton = document.getElementById("cancel-menu");
+const dishForm = document.getElementById("dish-form");
+const dishFormTitle = document.getElementById("dish-form-title");
+const dishError = document.getElementById("dish-error");
+const dishPhotoField = document.getElementById("dish-photo");
+const dishPhotoPreview = document.getElementById("dish-photo-preview");
+const cancelDishButton = document.getElementById("cancel-dish");
 
 let authMode = "login";
+let currentAccount = null;
+let selectedRestaurantId = null;
+let editingRestaurantId = null;
+let selectedMenuId = null;
+let editingDishId = null;
+let dishPreviewObjectUrl = null;
 
 function getAccounts() {
     try {
@@ -35,6 +58,10 @@ function saveAccounts(accounts) {
 
 function getRestaurants() {
     return JSON.parse(localStorage.getItem("platefull_restaurants") || "[]");
+}
+
+function saveRestaurants(restaurants) {
+    localStorage.setItem("platefull_restaurants", JSON.stringify(restaurants));
 }
 
 async function hashPassword(password) {
@@ -130,12 +157,26 @@ function escapeHtml(value) {
 }
 
 function openDashboard(account) {
+    currentAccount = account;
     dashboardIntro.textContent = "Manage restaurants linked to " + account.email + ".";
     restaurantForm.reset();
-    restaurantForm.hidden = true;
     restaurantError.hidden = true;
+    menuForm.hidden = true;
+    dishForm.hidden = true;
+    showRestaurantList();
     renderRestaurants(account);
     dashboard.showModal();
+}
+
+function showRestaurantList() {
+    selectedRestaurantId = null;
+    editingRestaurantId = null;
+    restaurantList.hidden = false;
+    startRestaurantButton.hidden = !currentAccount || currentAccount.role !== "owner";
+    restaurantForm.hidden = true;
+    restaurantManagement.hidden = true;
+    menuForm.hidden = true;
+    dishForm.hidden = true;
 }
 
 function renderRestaurants(account) {
@@ -165,11 +206,257 @@ function renderRestaurants(account) {
                 description.textContent = restaurant.description;
                 card.append(description);
             }
+            if (restaurant.hours) {
+                const hours = document.createElement("p");
+                hours.textContent = "Hours: " + restaurant.hours;
+                card.append(hours);
+            }
+            const actions = document.createElement("div");
+            actions.className = "restaurant-card-actions";
+            const manageButton = document.createElement("button");
+            manageButton.type = "button";
+            manageButton.className = "secondary-button";
+            manageButton.textContent = "Manage restaurant";
+            manageButton.addEventListener("click", () => openRestaurant(restaurant.id));
+            actions.append(manageButton);
+            card.append(actions);
             restaurantList.append(card);
         });
     }
 
     startRestaurantButton.hidden = !account || account.role !== "owner";
+}
+
+function getOwnedRestaurant(restaurantId) {
+    return getRestaurants().find(restaurant =>
+        restaurant.id === restaurantId && restaurant.ownerEmail === currentAccount.email
+    );
+}
+
+function openRestaurant(restaurantId) {
+    const restaurant = getOwnedRestaurant(restaurantId);
+    if (!restaurant) {
+        return;
+    }
+
+    selectedRestaurantId = restaurantId;
+    restaurantList.hidden = true;
+    startRestaurantButton.hidden = true;
+    restaurantForm.hidden = true;
+    restaurantManagement.hidden = false;
+    managementRestaurantName.textContent = restaurant.name;
+    managementRestaurantDetails.textContent = [restaurant.address, restaurant.hours, restaurant.phone].filter(Boolean).join(" · ");
+    menuForm.hidden = true;
+    dishForm.hidden = true;
+    renderMenus(restaurant);
+}
+
+function showRestaurantProfile(restaurant = null) {
+    editingRestaurantId = restaurant ? restaurant.id : null;
+    restaurantList.hidden = true;
+    startRestaurantButton.hidden = true;
+    restaurantManagement.hidden = true;
+    restaurantForm.hidden = false;
+    restaurantError.hidden = true;
+    restaurantForm.querySelector("h3").textContent = restaurant ? "Edit restaurant profile" : "Create a restaurant profile";
+    restaurantForm.querySelector('button[type="submit"]').textContent = restaurant ? "Save changes" : "Save restaurant";
+    document.getElementById("restaurant-name").value = restaurant ? restaurant.name : "";
+    document.getElementById("restaurant-address").value = restaurant ? restaurant.address : "";
+    document.getElementById("restaurant-description").value = restaurant ? restaurant.description || "" : "";
+    document.getElementById("restaurant-hours").value = restaurant ? restaurant.hours || "" : "";
+    document.getElementById("restaurant-phone").value = restaurant ? restaurant.phone || "" : "";
+}
+
+function renderMenus(restaurant) {
+    menusList.replaceChildren();
+    const menus = Array.isArray(restaurant.menus) ? restaurant.menus : [];
+    if (menus.length === 0) {
+        const emptyState = document.createElement("div");
+        emptyState.className = "restaurant-empty";
+        const title = document.createElement("h3");
+        title.textContent = "No menus yet";
+        const text = document.createElement("p");
+        text.textContent = "Create a menu, then add dishes to it.";
+        emptyState.append(title, text);
+        menusList.append(emptyState);
+        return;
+    }
+
+    menus.forEach(menu => {
+        const menuCard = document.createElement("article");
+        menuCard.className = "menu-card";
+        const header = document.createElement("div");
+        header.className = "menu-card-header";
+        const title = document.createElement("h4");
+        title.textContent = menu.name;
+        const addDishButton = document.createElement("button");
+        addDishButton.type = "button";
+        addDishButton.className = "secondary-button";
+        addDishButton.textContent = "Add dish";
+        addDishButton.addEventListener("click", () => showDishForm(menu.id));
+        header.append(title, addDishButton);
+        menuCard.append(header);
+
+        if (menu.description) {
+            const description = document.createElement("p");
+            description.className = "menu-card-description";
+            description.textContent = menu.description;
+            menuCard.append(description);
+        }
+
+        const dishList = document.createElement("div");
+        dishList.className = "dish-list";
+        (Array.isArray(menu.dishes) ? menu.dishes : []).forEach(dish => {
+            dishList.append(createDishCard(menu.id, dish));
+        });
+        if (dishList.childElementCount === 0) {
+            const emptyDishes = document.createElement("p");
+            emptyDishes.className = "menu-card-description";
+            emptyDishes.textContent = "No dishes on this menu yet.";
+            dishList.append(emptyDishes);
+        }
+        menuCard.append(dishList);
+        menusList.append(menuCard);
+    });
+}
+
+function createDishCard(menuId, dish) {
+    const card = document.createElement("article");
+    card.className = "dish-card";
+    if (dish.photoData) {
+        const image = document.createElement("img");
+        image.src = dish.photoData;
+        image.alt = dish.name;
+        card.append(image);
+    } else {
+        const placeholder = document.createElement("div");
+        placeholder.className = "dish-photo-placeholder";
+        placeholder.textContent = "No photo";
+        card.append(placeholder);
+    }
+
+    const details = document.createElement("div");
+    details.className = "dish-card-details";
+    const name = document.createElement("h5");
+    name.textContent = dish.name;
+    const category = document.createElement("p");
+    category.textContent = dish.category + " · $" + Number(dish.price).toFixed(2);
+    details.append(name, category);
+    if (dish.description) {
+        const description = document.createElement("p");
+        description.textContent = dish.description;
+        details.append(description);
+    }
+    card.append(details);
+
+    const actions = document.createElement("div");
+    actions.className = "dish-card-actions";
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.className = "secondary-button";
+    editButton.textContent = "Edit";
+    editButton.addEventListener("click", () => showDishForm(menuId, dish.id));
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "secondary-button";
+    removeButton.textContent = "Remove";
+    removeButton.addEventListener("click", () => removeDish(menuId, dish.id));
+    actions.append(editButton, removeButton);
+    card.append(actions);
+    return card;
+}
+
+function showDishForm(menuId, dishId = null) {
+    const restaurant = getOwnedRestaurant(selectedRestaurantId);
+    const menu = restaurant && restaurant.menus.find(item => item.id === menuId);
+    const dish = menu && dishId ? menu.dishes.find(item => item.id === dishId) : null;
+    if (!menu || (dishId && !dish)) {
+        return;
+    }
+
+    selectedMenuId = menuId;
+    editingDishId = dishId;
+    dishForm.reset();
+    dishError.hidden = true;
+    dishFormTitle.textContent = dish ? "Edit dish" : "Add a dish";
+    document.getElementById("dish-name").value = dish ? dish.name : "";
+    document.getElementById("dish-description").value = dish ? dish.description || "" : "";
+    document.getElementById("dish-price").value = dish ? dish.price : "";
+    document.getElementById("dish-category").value = dish ? dish.category : "";
+    if (dishPreviewObjectUrl) {
+        URL.revokeObjectURL(dishPreviewObjectUrl);
+        dishPreviewObjectUrl = null;
+    }
+    dishPhotoPreview.hidden = true;
+    dishPhotoPreview.removeAttribute("src");
+    if (dish && dish.photoData) {
+        dishPhotoPreview.src = dish.photoData;
+        dishPhotoPreview.hidden = false;
+    }
+    menuForm.hidden = true;
+    dishForm.hidden = false;
+    document.getElementById("dish-name").focus();
+}
+
+function readDishPhoto(file) {
+    return new Promise((resolve, reject) => {
+        if (file.size > 5 * 1024 * 1024) {
+            reject(new Error("Choose an image smaller than 5 MB."));
+            return;
+        }
+        if (!file.type.startsWith("image/")) {
+            reject(new Error("Choose a valid image file."));
+            return;
+        }
+
+        const imageUrl = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = () => {
+            try {
+                const maxDimension = 1000;
+                const scale = Math.min(1, maxDimension / Math.max(image.naturalWidth, image.naturalHeight));
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+                canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+                const context = canvas.getContext("2d");
+                if (!context) {
+                    throw new Error("Could not process the selected image.");
+                }
+                context.drawImage(image, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL("image/jpeg", 0.78));
+            } catch (error) {
+                reject(error);
+            } finally {
+                URL.revokeObjectURL(imageUrl);
+            }
+        };
+        image.onerror = () => {
+            URL.revokeObjectURL(imageUrl);
+            reject(new Error("Could not read the selected image."));
+        };
+        image.src = imageUrl;
+    });
+}
+
+function removeDish(menuId, dishId) {
+    if (!window.confirm("Remove this dish from the menu?")) {
+        return;
+    }
+    const restaurants = getRestaurants();
+    const restaurant = restaurants.find(item =>
+        item.id === selectedRestaurantId && item.ownerEmail === currentAccount.email
+    );
+    const menu = restaurant && restaurant.menus.find(item => item.id === menuId);
+    if (!menu) {
+        return;
+    }
+    menu.dishes = menu.dishes.filter(dish => dish.id !== dishId);
+    try {
+        saveRestaurants(restaurants);
+        renderMenus(restaurant);
+    } catch {
+        dashboardIntro.textContent = "Could not remove this dish. Browser storage may be unavailable.";
+    }
 }
 
 tabs.forEach(tab => {
@@ -193,17 +480,32 @@ dashboard.addEventListener("click", event => {
     }
 });
 startRestaurantButton.addEventListener("click", () => {
-    restaurantForm.hidden = false;
-    startRestaurantButton.hidden = true;
+    showRestaurantProfile();
     document.getElementById("restaurant-name").focus();
+});
+cancelRestaurantButton.addEventListener("click", () => {
+    if (editingRestaurantId) {
+        openRestaurant(editingRestaurantId);
+    } else {
+        showRestaurantList();
+    }
+});
+backToRestaurantsButton.addEventListener("click", () => {
+    showRestaurantList();
+    renderRestaurants(currentAccount);
+});
+editRestaurantButton.addEventListener("click", () => {
+    const restaurant = getOwnedRestaurant(selectedRestaurantId);
+    if (restaurant) {
+        showRestaurantProfile(restaurant);
+    }
 });
 
 restaurantForm.addEventListener("submit", event => {
     event.preventDefault();
     restaurantError.hidden = true;
 
-    const account = JSON.parse(localStorage.getItem("platefull_session") || "null");
-    if (!account || account.role !== "owner") {
+    if (!currentAccount || currentAccount.role !== "owner") {
         restaurantError.textContent = "Log in with a restaurant owner account to add a restaurant.";
         restaurantError.hidden = false;
         return;
@@ -212,24 +514,180 @@ restaurantForm.addEventListener("submit", event => {
     const name = document.getElementById("restaurant-name").value.trim();
     const address = document.getElementById("restaurant-address").value.trim();
     const description = document.getElementById("restaurant-description").value.trim();
+    const hours = document.getElementById("restaurant-hours").value.trim();
+    const phone = document.getElementById("restaurant-phone").value.trim();
     if (name.length < 2 || !address) {
         restaurantError.textContent = "Enter a restaurant name and address.";
         restaurantError.hidden = false;
         return;
     }
 
+    try {
+        const restaurants = getRestaurants();
+        let restaurantId = editingRestaurantId;
+        if (editingRestaurantId) {
+            const restaurant = restaurants.find(item =>
+                item.id === editingRestaurantId && item.ownerEmail === currentAccount.email
+            );
+            if (!restaurant) {
+                restaurantError.textContent = "That restaurant could not be found in your account.";
+                restaurantError.hidden = false;
+                return;
+            }
+            Object.assign(restaurant, { name, address, description, hours, phone });
+        } else {
+            restaurantId = crypto.randomUUID();
+            restaurants.push({
+                id: restaurantId,
+                ownerEmail: currentAccount.email,
+                name,
+                address,
+                description,
+                hours,
+                phone,
+                menus: []
+            });
+        }
+        saveRestaurants(restaurants);
+        restaurantForm.reset();
+        editingRestaurantId = null;
+        openRestaurant(restaurantId);
+    } catch {
+        restaurantError.textContent = "Could not save this restaurant. Browser storage may be full.";
+        restaurantError.hidden = false;
+    }
+});
+
+addMenuButton.addEventListener("click", () => {
+    menuForm.reset();
+    menuError.hidden = true;
+    dishForm.hidden = true;
+    menuForm.hidden = false;
+    document.getElementById("menu-name").focus();
+});
+cancelMenuButton.addEventListener("click", () => {
+    menuForm.hidden = true;
+});
+menuForm.addEventListener("submit", event => {
+    event.preventDefault();
+    menuError.hidden = true;
+    const name = document.getElementById("menu-name").value.trim();
+    const description = document.getElementById("menu-description").value.trim();
     const restaurants = getRestaurants();
-    restaurants.push({
-        id: crypto.randomUUID(),
-        ownerEmail: account.email,
-        name,
-        address,
-        description
-    });
-    localStorage.setItem("platefull_restaurants", JSON.stringify(restaurants));
-    restaurantForm.reset();
-    restaurantForm.hidden = true;
-    renderRestaurants(account);
+    const restaurant = restaurants.find(item =>
+        item.id === selectedRestaurantId && item.ownerEmail === currentAccount.email
+    );
+    if (!restaurant || name.length < 2) {
+        menuError.textContent = "Enter a menu name.";
+        menuError.hidden = false;
+        return;
+    }
+
+    try {
+        restaurant.menus = Array.isArray(restaurant.menus) ? restaurant.menus : [];
+        restaurant.menus.push({
+            id: crypto.randomUUID(),
+            name,
+            description,
+            dishes: []
+        });
+        saveRestaurants(restaurants);
+        menuForm.reset();
+        menuForm.hidden = true;
+        renderMenus(restaurant);
+    } catch {
+        menuError.textContent = "Could not save this menu. Browser storage may be full.";
+        menuError.hidden = false;
+    }
+});
+
+cancelDishButton.addEventListener("click", () => {
+    dishForm.hidden = true;
+    if (dishPreviewObjectUrl) {
+        URL.revokeObjectURL(dishPreviewObjectUrl);
+        dishPreviewObjectUrl = null;
+    }
+    dishPhotoPreview.hidden = true;
+    dishPhotoPreview.removeAttribute("src");
+});
+dishPhotoField.addEventListener("change", () => {
+    const file = dishPhotoField.files[0];
+    if (!file) {
+        return;
+    }
+    if (dishPreviewObjectUrl) {
+        URL.revokeObjectURL(dishPreviewObjectUrl);
+    }
+    dishPreviewObjectUrl = URL.createObjectURL(file);
+    dishPhotoPreview.src = dishPreviewObjectUrl;
+    dishPhotoPreview.hidden = false;
+});
+dishForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    dishError.hidden = true;
+
+    const name = document.getElementById("dish-name").value.trim();
+    const description = document.getElementById("dish-description").value.trim();
+    const price = Number(document.getElementById("dish-price").value);
+    const category = document.getElementById("dish-category").value;
+    if (name.length < 2 || !Number.isFinite(price) || price < 0 || !category) {
+        dishError.textContent = "Enter a dish name, valid price, and category.";
+        dishError.hidden = false;
+        return;
+    }
+
+    const restaurants = getRestaurants();
+    const restaurant = restaurants.find(item =>
+        item.id === selectedRestaurantId && item.ownerEmail === currentAccount.email
+    );
+    const menu = restaurant && restaurant.menus.find(item => item.id === selectedMenuId);
+    if (!menu) {
+        dishError.textContent = "Could not find the menu for this dish.";
+        dishError.hidden = false;
+        return;
+    }
+
+    try {
+        const existingDish = editingDishId
+            ? menu.dishes.find(item => item.id === editingDishId)
+            : null;
+        if (editingDishId && !existingDish) {
+            dishError.textContent = "Could not find the dish to edit.";
+            dishError.hidden = false;
+            return;
+        }
+        const photoFile = dishPhotoField.files[0];
+        const photoData = photoFile ? await readDishPhoto(photoFile) : existingDish ? existingDish.photoData || "" : "";
+        const dish = {
+            id: existingDish ? existingDish.id : crypto.randomUUID(),
+            name,
+            description,
+            price,
+            category,
+            photoData
+        };
+        menu.dishes = Array.isArray(menu.dishes) ? menu.dishes : [];
+        if (existingDish) {
+            Object.assign(existingDish, dish);
+        } else {
+            menu.dishes.push(dish);
+        }
+        saveRestaurants(restaurants);
+        dishForm.reset();
+        dishForm.hidden = true;
+        if (dishPreviewObjectUrl) {
+            URL.revokeObjectURL(dishPreviewObjectUrl);
+            dishPreviewObjectUrl = null;
+        }
+        dishPhotoPreview.hidden = true;
+        dishPhotoPreview.removeAttribute("src");
+        renderMenus(restaurant);
+    } catch (error) {
+        dishError.textContent = error instanceof Error
+            ? error.message
+            : "Could not save this dish. Browser storage may be full.";
+        dishError.hidden = false;
+    }
 });
 
 authForm.addEventListener("submit", async event => {

@@ -173,7 +173,7 @@
         Start a restaurant
       </button>
       <form id="restaurant-form" class="restaurant-form" hidden>
-        <h3>Add a restaurant</h3>
+        <h3>Create a restaurant profile</h3>
         <div class="form-field">
           <label for="restaurant-name">Restaurant name</label>
           <input
@@ -185,7 +185,7 @@
           />
         </div>
         <div class="form-field">
-          <label for="restaurant-address">Address</label>
+          <label for="restaurant-address">Location / address</label>
           <input id="restaurant-address" name="address" type="text" required />
         </div>
         <div class="form-field">
@@ -197,9 +197,168 @@
             maxlength="300"
           ></textarea>
         </div>
+        <div class="form-field">
+          <label for="restaurant-hours">Hours</label>
+          <textarea
+            id="restaurant-hours"
+            name="hours"
+            rows="3"
+            placeholder="Mon-Fri: 9:00 AM - 9:00 PM"
+          ></textarea>
+        </div>
+        <div class="form-field">
+          <label for="restaurant-phone">Phone (optional)</label>
+          <input
+            id="restaurant-phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+          />
+        </div>
         <p class="auth-error" id="restaurant-error" role="alert" hidden></p>
-        <button type="submit" class="auth-submit">Save restaurant</button>
+        <div class="form-actions">
+          <button type="button" class="secondary-button" id="cancel-restaurant">
+            Cancel
+          </button>
+          <button type="submit" class="auth-submit">Save restaurant</button>
+        </div>
       </form>
+
+      <section
+        class="restaurant-management"
+        id="restaurant-management"
+        hidden
+      >
+        <div class="management-heading">
+          <button
+            type="button"
+            class="secondary-button"
+            id="back-to-restaurants"
+          >
+            ← Restaurants
+          </button>
+          <div>
+            <h3 id="management-restaurant-name"></h3>
+            <p id="management-restaurant-details"></p>
+          </div>
+          <button
+            type="button"
+            class="secondary-button"
+            id="edit-restaurant"
+          >
+            Edit profile
+          </button>
+        </div>
+        <div id="menus-list" class="menus-list" aria-live="polite"></div>
+        <button
+          type="button"
+          class="auth-submit management-add"
+          id="add-menu"
+        >
+          Add menu
+        </button>
+
+        <form id="menu-form" class="management-form" hidden>
+          <h3>Create a menu</h3>
+          <div class="form-field">
+            <label for="menu-name">Menu name</label>
+            <input
+              id="menu-name"
+              name="menuName"
+              type="text"
+              minlength="2"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="menu-description">Description (optional)</label>
+            <textarea
+              id="menu-description"
+              name="menuDescription"
+              rows="2"
+              maxlength="300"
+            ></textarea>
+          </div>
+          <p class="auth-error" id="menu-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="button" class="secondary-button" id="cancel-menu">
+              Cancel
+            </button>
+            <button type="submit" class="auth-submit">Save menu</button>
+          </div>
+        </form>
+
+        <form id="dish-form" class="management-form" hidden>
+          <h3 id="dish-form-title">Add a dish</h3>
+          <div class="form-field">
+            <label for="dish-name">Dish name</label>
+            <input
+              id="dish-name"
+              name="dishName"
+              type="text"
+              minlength="2"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="dish-description">Description</label>
+            <textarea
+              id="dish-description"
+              name="dishDescription"
+              rows="2"
+              maxlength="300"
+            ></textarea>
+          </div>
+          <div class="form-field">
+            <label for="dish-price">Price</label>
+            <input
+              id="dish-price"
+              name="dishPrice"
+              type="number"
+              min="0"
+              step="0.01"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="dish-category">Category</label>
+            <select id="dish-category" name="dishCategory" required>
+              <option value="">Choose a category</option>
+              <option>Appetizer</option>
+              <option>Main</option>
+              <option>Side</option>
+              <option>Dessert</option>
+              <option>Drink</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="dish-photo">Photo (optional)</label>
+            <input
+              id="dish-photo"
+              name="dishPhoto"
+              type="file"
+              accept="image/*"
+            />
+            <p class="password-help">
+              Images are resized and stored in this browser.
+            </p>
+            <img
+              id="dish-photo-preview"
+              class="dish-photo-preview"
+              alt="Selected dish photo preview"
+              hidden
+            />
+          </div>
+          <p class="auth-error" id="dish-error" role="alert" hidden></p>
+          <div class="form-actions">
+            <button type="button" class="secondary-button" id="cancel-dish">
+              Cancel
+            </button>
+            <button type="submit" class="auth-submit">Save dish</button>
+          </div>
+        </form>
+      </section>
     </dialog>
 
     <header>
