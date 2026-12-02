@@ -870,3 +870,50 @@ footer {
   background: #ddebdd;
   color: #245229;
 }
+
+.page-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #292522;
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page-brand img {
+  display: block;
+  object-fit: contain;
+}
+
+.page-main {
+  min-height: 100vh;
+  padding-top: 80px;
+  background: #faf7f2;
+}
+
+#order-dialog {
+  width: min(680px, calc(100% - 32px));
+  margin: 40px auto;
+  padding: 28px;
+  border: 1px solid #e5e0d8;
+  border-radius: 18px;
+  background: #fffefb;
+  box-shadow: 0 8px 28px rgba(41, 37, 34, 0.1);
+}
+
+@media (max-width: 600px) {
+  .navbar .rightAlign {
+    gap: 2px;
+    padding-left: 4px;
+  }
+
+  .navbar .rightAlign a {
+    padding: 0 5px;
+    font-size: 13px;
+  }
+
+  .page-main {
+    padding-top: 72px;
+  }
+}
