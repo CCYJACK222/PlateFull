@@ -244,16 +244,180 @@ body {
   font-size: 14px;
   line-height: 1.5;
 }
+.restaurant-card-actions,
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+.secondary-button {
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid #CFC6BA;
+    border-radius: 9px;
+    background: #FFFEFB;
+    color: #292522;
+    font: 700 14px 'Manrope', sans-serif;
+    cursor: pointer;
+}
+.secondary-button:hover {
+    background: #EDE0CE;
+}
 .restaurant-form {
   margin-top: 20px;
   padding-top: 20px;
   border-top: 1px solid #e5e0d8;
 }
-.restaurant-form h3 {
+.restaurant-form h3,
+.management-form h3 {
   margin: 0 0 16px;
+}
+.form-actions .auth-submit {
+    width: auto;
+    min-width: 140px;
+    margin-left: auto;
+    padding: 0 16px;
 }
 .dashboard-start {
   max-width: 240px;
+}
+.restaurant-management {
+    margin-top: 20px;
+}
+.management-heading {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.management-heading h3 {
+    margin: 0;
+    font-size: 21px;
+}
+.management-heading p {
+    margin: 4px 0 0;
+    color: #6F6A64;
+    font-size: 13px;
+}
+.menus-list {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.menu-card {
+    padding: 18px;
+    border: 1px solid #E5E0D8;
+    border-radius: 12px;
+    background: #FFFEFB;
+}
+.menu-card-header,
+.dish-card,
+.dish-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.menu-card-header {
+    justify-content: space-between;
+}
+.menu-card h4 {
+    margin: 0;
+    font-size: 18px;
+}
+.menu-card-description {
+    margin: 5px 0 14px;
+    color: #6F6A64;
+    font-size: 14px;
+}
+.dish-list {
+    display: grid;
+    gap: 10px;
+    margin: 14px 0;
+}
+.dish-card {
+    align-items: flex-start;
+    padding: 12px;
+    border-radius: 10px;
+    background: #F6F0E6;
+}
+.dish-card img,
+.dish-photo-placeholder {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #EDE0CE;
+}
+.dish-photo-placeholder {
+    display: grid;
+    place-items: center;
+    color: #7A7470;
+    font-size: 11px;
+    text-align: center;
+}
+.dish-card-details {
+    flex: 1;
+    min-width: 0;
+}
+.dish-card h5 {
+    margin: 0;
+    font-size: 15px;
+}
+.dish-card p {
+    margin: 3px 0 0;
+    color: #6F6A64;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+.dish-card-actions {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+.dish-card-actions .secondary-button {
+    min-height: 36px;
+    padding: 6px 10px;
+}
+.management-add {
+    max-width: 200px;
+}
+.management-form {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #E5E0D8;
+}
+.dish-photo-preview {
+    max-width: 180px;
+    max-height: 140px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+@media (max-width: 560px) {
+    .management-heading {
+        grid-template-columns: 1fr 1fr;
+    }
+    .management-heading > div {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+    .management-heading > :last-child {
+        justify-self: end;
+    }
+    .dish-card {
+        flex-wrap: wrap;
+    }
+    .dish-card-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    .form-actions {
+        flex-wrap: wrap;
+    }
+    .form-actions .auth-submit {
+        margin-left: 0;
+    }
 }
 
 /*------------header styles------------*/
